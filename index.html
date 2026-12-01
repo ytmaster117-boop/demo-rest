@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tadka Junction</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fffdf9;--card:#ffffff;--text:#2b2622;--muted:#8a817a;--accent:#e8730c;--accent-soft:#fff1e2;--line:#f0e9e1;--onaccent:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171411;--card:#211d19;--text:#f3ede6;--muted:#a29a92;--accent:#f08a2e;--accent-soft:#2e2218;--line:#322c26;--onaccent:#1a1209;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171411;--card:#211d19;--text:#f3ede6;--muted:#a29a92;--accent:#f08a2e;--accent-soft:#2e2218;--line:#322c26;--onaccent:#1a1209;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Poppins',system-ui,-apple-system,'Segoe UI','Noto Sans Devanagari',sans-serif;font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:480px;margin:0 auto;padding:20px 20px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:36px}
+.lang{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.hero{text-align:center;padding:36px 0 28px}
+.logo{width:72px;height:72px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:24px;margin:0 auto 18px}
+h1{font-size:28px;font-weight:600;margin:0 0 6px;letter-spacing:-.3px}
+.tag{color:var(--muted);margin:0;font-size:14px}
+.btns{display:flex;flex-direction:column;gap:12px}
+.btn{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;font:inherit;font-weight:500;box-shadow:0 2px 10px rgba(60,40,20,.05);transition:transform .12s ease}
+.btn:active{transform:scale(.98)}
+.btn svg{width:22px;height:22px;flex:none;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.btn.primary svg{stroke:var(--onaccent)}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:36px}
+.back{background:none;border:0;color:var(--accent);font:inherit;font-weight:500;cursor:pointer;padding:6px 0}
+h2{font-size:22px;margin:14px 0 14px;font-weight:600}
+.search{width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14px;margin-bottom:6px}
+.search:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.cat{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);font-weight:600;margin:26px 0 8px}
+.item{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ph{width:64px;height:64px;flex:none;border-radius:12px;background:var(--accent-soft);color:var(--muted);font-size:9px;line-height:1.2;text-align:center;display:grid;place-items:center;padding:4px}
+.info{flex:1;min-width:0}
+.name{display:flex;align-items:center;gap:8px;font-weight:500}
+.dot{width:12px;height:12px;border:1.5px solid;border-radius:3px;flex:none;position:relative}
+.dot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor}
+.dot.v{color:#2e9e4f}.dot.n{color:#c8342b}
+.price{font-weight:600;white-space:nowrap}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span></span><button class="lang" id="lang" type="button">हिन्दी</button></div>
+
+  <section id="home">
+    <div class="hero">
+      <div class="logo">TJ</div>
+      <h1>Tadka Junction</h1>
+      <p class="tag" id="tag"></p>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="#menu"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span id="b1"></span></a>
+      <a class="btn" id="review" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span id="b2"></span></a>
+      <a class="btn" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.2-4.5A9 9 0 1 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8c-.8-.4-1.6-1.2-2-2l.8-.8-1-2z"/></svg><span id="b3"></span></a>
+      <a class="btn" id="ig" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span id="b4"></span></a>
+    </div>
+    <p class="foot" id="foot"></p>
+  </section>
+
+  <section id="menu" hidden>
+    <button class="back" id="back" type="button"></button>
+    <h2 id="mtitle"></h2>
+    <input class="search" id="q" type="search" autocomplete="off">
+    <div id="list"></div>
+  </section>
+</div>
+
+<script>
+var CONFIG = {
+  review: "https://g.page/r/CR4kQdd-J1esEBM/review",
+  whatsapp: "https://wa.me/919520643381",
+  instagram: "https://instagram.com/yourhandle"
+};
+var UI = {
+  en: {tag:"Authentic Punjabi taste", b1:"View Menu", b2:"Rate Us on Google", b3:"Chat on WhatsApp", b4:"Follow on Instagram", foot:"Thank you for visiting ♡", back:"← Back", mtitle:"Our Menu", ph:"Search dishes…", none:"No dishes found", img:"Add image here", toggle:"हिन्दी"},
+  hi: {tag:"असली पंजाबी स्वाद", b1:"मेन्यू देखें", b2:"Google पर रेटिंग दें", b3:"WhatsApp पर चैट करें", b4:"Instagram पर फ़ॉलो करें", foot:"आने के लिए धन्यवाद ♡", back:"← वापस", mtitle:"हमारा मेन्यू", ph:"व्यंजन खोजें…", none:"कोई व्यंजन नहीं मिला", img:"फ़ोटो यहाँ जोड़ें", toggle:"English"}
+};
+var MENU = [
+  {c:["Starters","स्टार्टर्स"], items:[
+    ["Paneer Tikka","पनीर टिक्का",220,1],["Hara Bhara Kebab","हरा भरा कबाब",180,1],["Chicken Tikka","चिकन टिक्का",280,0]]},
+  {c:["Main Course","मुख्य व्यंजन"], items:[
+    ["Dal Makhani","दाल मखनी",190,1],["Shahi Paneer","शाही पनीर",240,1],["Sarson da Saag","सरसों दा साग",200,1],["Butter Chicken","बटर चिकन",320,0]]},
+  {c:["Breads & Rice","रोटी और चावल"], items:[
+    ["Butter Naan","बटर नान",45,1],["Lachha Paratha","लच्छा पराठा",50,1],["Makki di Roti","मक्की दी रोटी",40,1],["Jeera Rice","जीरा राइस",120,1]]},
+  {c:["Drinks & Sweets","पेय और मिठाई"], items:[
+    ["Sweet Lassi","मीठी लस्सी",80,1],["Masala Chaas","मसाला छाछ",50,1],["Gulab Jamun","गुलाब जामुन",70,1]]}
+];
+var lang = "en";
+function $(id){return document.getElementById(id);}
+function drawMenu(){
+  var term = $("q").value.trim().toLowerCase(), i = lang === "en" ? 0 : 1, html = "", found = 0;
+  MENU.forEach(function(g){
+    var rows = g.items.filter(function(it){return !term || it[0].toLowerCase().indexOf(term) > -1 || it[1].indexOf(term) > -1;});
+    if(!rows.length) return;
+    found += rows.length;
+    html += '<div class="cat">' + g.c[i] + '</div>';
+    rows.forEach(function(it){
+      html += '<div class="item"><div class="ph">' + UI[lang].img + '</div><div class="info"><div class="name"><span class="dot ' + (it[3] ? 'v' : 'n') + '"></span>' + it[i] + '</div></div><div class="price">₹' + it[2] + '</div></div>';
+    });
+  });
+  $("list").innerHTML = found ? html : '<div class="empty">' + UI[lang].none + '</div>';
+}
+function setText(){
+  var u = UI[lang];
+  document.documentElement.lang = lang;
+  $("tag").textContent = u.tag; $("b1").textContent = u.b1; $("b2").textContent = u.b2;
+  $("b3").textContent = u.b3; $("b4").textContent = u.b4; $("foot").textContent = u.foot;
+  $("back").textContent = u.back; $("mtitle").textContent = u.mtitle;
+  $("q").placeholder = u.ph; $("lang").textContent = u.toggle;
+  drawMenu();
+}
+function route(){
+  var m = location.hash === "#menu";
+  $("home").hidden = m; $("menu").hidden = !m;
+  window.scrollTo(0, 0);
+}
+$("review").href = CONFIG.review; $("wa").href = CONFIG.whatsapp; $("ig").href = CONFIG.instagram;
+$("lang").onclick = function(){ lang = lang === "en" ? "hi" : "en"; setText(); };
+$("q").oninput = drawMenu;
+$("back").onclick = function(){ location.hash = "home"; };
+window.addEventListener("hashchange", route);
+setText(); route();
+</script>
+</body>
+</html>
