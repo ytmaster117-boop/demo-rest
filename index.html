@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TableFill Studio — Turn Walk-In Restaurants Into Fully Booked Local Favorites</title>
+
+<!-- =====================================================================
+     STEP 1 — EDIT YOUR DETAILS HERE (name, WhatsApp number, prices)
+     Everything else in this file works automatically. One file = whole site.
+     ===================================================================== -->
+<script>
+/**
+ * ============================================================================
+ * PERSONAL AGENCY LANDING PAGE — 1-FILE CONFIGURATION
+ * ============================================================================
+ * Update these details with YOUR name, WhatsApp number, and pricing before
+ * sending this link to restaurant owners!
+ */
+window.AGENCY_CONFIG = {
+  brandName: "TableFill Studio",
+  ownerName: "Anant",
+  badgeText: "Restaurant Growth & Web Specialist",
+  city: "Serving Local Restaurants & Cafes",
+
+  // Your Contact Details (Used for all "Hire Me / Book Demo" buttons)
+  whatsappNumber: "919520643381", // Replace with YOUR WhatsApp number (country code + digits)
+  phoneDisplay: "+91 95206 43381",
+  email: "anantmittal917@gmail.com",
+
+  // Pricing Packages (Customize currency & prices for your market)
+  currency: "₹",
+  packages: [
+    {
+      name: "Starter Launch",
+      price: "4,999",
+      period: "one-time",
+      popular: false,
+      description: "Perfect for walk-in restaurants that need a crisp digital front door fast.",
+      features: [
+        "Custom mobile-first restaurant landing page",
+        "Walk-In Welcome Offer & 10-sec WhatsApp table hold",
+        "Interactive menu with direct WhatsApp order builder",
+        "1-Tap Google Maps directions & live Open Now badge",
+        "Launched in 48 hours"
+      ]
+    },
+    {
+      name: "Walk-In Growth System",
+      price: "8,999",
+      period: "one-time",
+      popular: true,
+      description: "Complete customer & Google review engine built to fill empty weekday tables.",
+      features: [
+        "Everything in Starter Launch",
+        "5★ Google Review Magnet + Private WhatsApp Complaint Shield",
+        "Birthday, Family & Office Catering inquiry section",
+        "Printable Table QR card design for instant table reviews",
+        "Custom dish photography polish & copywriting",
+        "30 days of free menu & offer updates"
+      ]
+    },
+    {
+      name: "Full Growth Partner",
+      price: "3,999",
+      period: "/ month",
+      popular: false,
+      description: "Hands-off ongoing updates, seasonal promos, and Google Business tuning.",
+      features: [
+        "Full Walk-In Growth System included",
+        "Monthly seasonal offers & festival combo updates",
+        "Google Business Profile photo & post optimization",
+        "Monthly WhatsApp inquiry & review growth check-in",
+        "Priority same-day menu & price edits"
+      ]
+    }
+  ]
+};
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* ==========================================================================
+   RESTRO AGENCY LANDING PAGE — HIGH-TRUST EDITORIAL DESIGN
+   ========================================================================== */
+:root {
+  --bg-dark: #0f0d0c;
+  --bg-dark-card: #191513;
+  --bg-light: #fbf8f3;
+  --bg-soft: #f2ebe1;
+  --surface: #ffffff;
+
+  --text-light: #fdfaf5;
+  --text-muted-light: #bdb1a4;
+  --text-dark: #181310;
+  --text-muted-dark: #5f5349;
+
+  --accent: #e05a36;
+  --accent-hover: #c54827;
+  --gold: #dfa944;
+  --wa: #25d366;
+
+  --border-dark: rgba(24, 19, 16, 0.1);
+  --border-light: rgba(255, 255, 255, 0.12);
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 10px 28px rgba(15, 13, 12, 0.07);
+  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.35);
+
+  --font-display: "Instrument Serif", "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: min(1160px, 92%);
+  margin-inline: auto;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(15, 13, 12, 0.9);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-light);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted-light);
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+  font-size: 0.9rem;
+  color: var(--text-muted-light);
+}
+
+.nav a:hover {
+  color: #fff;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.94rem;
+  border: none;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 9px 16px;
+  font-size: 0.84rem;
+}
+
+.btn-wa {
+  background: var(--wa);
+  color: #072412;
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.28);
+}
+
+.btn-wa:hover {
+  background: #2fe072;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(224, 90, 54, 0.3);
+}
+
+.btn-accent:hover {
+  background: var(--accent-hover);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.btn-dark {
+  background: var(--bg-dark);
+  color: #fff;
+}
+
+/* Hero */
+.hero {
+  background: radial-gradient(circle at 80% 15%, rgba(224, 90, 54, 0.18), transparent 45%),
+              radial-gradient(circle at 15% 85%, rgba(223, 169, 68, 0.14), transparent 40%),
+              var(--bg-dark);
+  color: var(--text-light);
+  padding: 78px 0 88px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(223, 169, 68, 0.14);
+  border: 1px solid rgba(223, 169, 68, 0.34);
+  color: #f4ca78;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  line-height: 1.05;
+  margin: 0 0 18px;
+  letter-spacing: -0.01em;
+}
+
+.hero h1 em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.hero-sub {
+  color: #ded3c7;
+  font-size: 1.08rem;
+  max-width: 560px;
+  margin: 0 0 28px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.3rem;
+  color: #fff;
+}
+
+.stat span {
+  font-size: 0.82rem;
+  color: var(--text-muted-light);
+}
+
+/* Quick Audit Lead Card in Hero */
+.lead-card {
+  background: var(--bg-dark-card);
+  border: 1px solid rgba(223, 169, 68, 0.34);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+}
+
+.lead-card h2 {
+  font-size: 1.35rem;
+  margin: 0 0 6px;
+}
+
+.lead-card p {
+  color: var(--text-muted-light);
+  font-size: 0.88rem;
+  margin: 0 0 18px;
+}
+
+.input-dark {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+
+.input-dark option {
+  color: var(--text-dark);
+}
+
+/* Sections */
+section {
+  padding: 80px 0;
+}
+
+.section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--text-muted-dark);
+  font-size: 1.02rem;
+}
+
+/* 3-Column Feature / Problem Cards */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--bg-soft);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  margin-bottom: 14px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 1.12rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--text-muted-dark);
+  font-size: 0.93rem;
+}
+
+/* Live Interactive Demo Showcase */
+.demo-section {
+  background: var(--bg-soft);
+}
+
+.demo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-dark);
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.device-switch {
+  display: flex;
+  gap: 8px;
+}
+
+.device-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: var(--text-muted-light);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.device-btn.active {
+  background: #fff;
+  color: var(--bg-dark);
+  border-color: #fff;
+}
+
+.demo-stage {
+  background: #211b17;
+  padding: 28px 18px;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  display: flex;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.demo-frame {
+  width: 100%;
+  height: 640px;
+  border: none;
+  border-radius: 14px;
+  background: #fff;
+  transition: width 0.35s ease;
+}
+
+.demo-frame.mobile {
+  width: 390px;
+  border: 8px solid #0f0d0c;
+  border-radius: 28px;
+}
+
+/* Pricing Packages */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.price-card {
+  background: var(--surface);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.price-card.popular {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  border-color: rgba(223, 169, 68, 0.5);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-6px);
+}
+
+.popular-pill {
+  position: absolute;
+  top: -13px;
+  left: 26px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.price-amount {
+  font-family: var(--font-display);
+  font-size: 2.7rem;
+  line-height: 1;
+  margin: 14px 0 6px;
+}
+
+.price-amount small {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  opacity: 0.72;
+}
+
+.price-desc {
+  font-size: 0.9rem;
+  opacity: 0.82;
+  margin: 0 0 20px;
+}
+
+.price-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 26px;
+  display: grid;
+  gap: 10px;
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.price-features li::before {
+  content: "✓ ";
+  color: var(--wa);
+  font-weight: 800;
+}
+
+/* FAQ */
+.faq-list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+}
+
+.faq-item summary {
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin: 12px 0 0;
+  color: var(--text-muted-dark);
+  font-size: 0.94rem;
+}
+
+/* Footer */
+.footer {
+  background: var(--bg-dark);
+  color: var(--text-muted-light);
+  padding: 44px 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 960px) {
+  .hero-grid,
+  .grid-3,
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .price-card.popular {
+    transform: none;
+  }
+
+  .nav {
+    display: none;
+  }
+}
+
+
+.demo-overlay{display:none;position:fixed;inset:0;z-index:1000;background:#0f0d0c;flex-direction:column}
+.demo-overlay.open{display:flex}
+.overlay-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.overlay-bar strong{font-size:.9rem}
+#overlay-frame{flex:1;width:100%;border:0;background:#fff}
+
+</style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <div class="brand-dot" id="brand-dot">T</div>
+        <div>
+          <div class="brand-title" id="brand-name">TableFill Studio</div>
+          <div class="brand-sub" id="brand-sub">Restaurant Growth &amp; Web Specialist</div>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#problem">Why It Works</a>
+        <a href="#live-example">Live Example</a>
+        <a href="#deliverables">What You Get</a>
+        <a href="#pricing">Packages</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <button type="button" class="btn btn-wa btn-sm" id="header-wa-btn">
+        Chat on WhatsApp →
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" id="hero-eyebrow">For Walk-In Restaurants &amp; Cafes</div>
+          <h1>
+            Turn Walk-In Only Tables Into <em>Steady Daily Customers</em>
+          </h1>
+          <p class="hero-sub">
+            I build custom restaurant landing pages that bring nearby Google searchers through your door, collect 5★ Google reviews automatically, and turn inquiries into zero-commission WhatsApp bookings — launched in 48 hours.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#live-example" class="btn btn-accent">Try the Live Restaurant Example ↓</a>
+            <a href="#" data-demo-link="pitch" class="btn btn-ghost">See ROI &amp; Test Your Name →</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>48 Hours</strong>
+              <span>From zero to live link</span>
+            </div>
+            <div class="stat">
+              <strong>0% Commission</strong>
+              <span>Direct WhatsApp inquiries</span>
+            </div>
+            <div class="stat">
+              <strong>2 Extra Tables / Wk</strong>
+              <span>Pays for the whole site</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Mockup Request Card -->
+        <aside class="lead-card">
+          <h2>Want a Free Live Preview for Your Restaurant?</h2>
+          <p>
+            Send your restaurant name &amp; area — I'll reply on WhatsApp with a personalized preview link you can test on your own phone.
+          </p>
+          <form id="audit-form">
+            <input type="text" class="input-dark" id="lead-restro" placeholder="Your Restaurant Name" required />
+            <input type="text" class="input-dark" id="lead-city" placeholder="Neighborhood / City" required />
+            <select class="input-dark" id="lead-goal">
+              <option value="Get more walk-in customers & empty-table traffic">Goal: Fill more empty walk-in tables</option>
+              <option value="Get more 5-star Google reviews">Goal: Boost 5★ Google Reviews</option>
+              <option value="Get WhatsApp table & party inquiries">Goal: WhatsApp orders &amp; party bookings</option>
+              <option value="All of the above">Goal: Complete growth system</option>
+            </select>
+            <button type="submit" class="btn btn-wa" style="width:100%;">
+              Send &amp; Request Free Preview on WhatsApp →
+            </button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Problem / Why Walk-In Only Hurts -->
+    <section id="problem">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Why Great Food Still Has Empty Tables</span>
+          <h2>"We Only Do Walk-Ins" Is Quietly Costing You Customers</h2>
+          <p>Even neighborhood regulars check their phone before deciding where to eat tonight.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">📍</div>
+            <h3>Invisible Before They Step Out</h3>
+            <p>
+              Hungry locals search <em>"best dinner near me"</em> on Google Maps. Without mouth-watering photos, clear pricing, and fresh reviews, they walk into your competitor's door instead.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💸</div>
+            <h3>Delivery Apps Eat 30% Margin</h3>
+            <p>
+              Sending customers to aggregator apps destroys your profit. A direct landing page sends table holds, pickups, and party orders straight to your WhatsApp at 0% fee.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⭐</div>
+            <h3>One Bad Review Hurts For Months</h3>
+            <p>
+              Without a review system, only angry diners post on Google. My built-in Review Shield guides happy guests to Google Maps and catches complaints privately on WhatsApp.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Example Showcase -->
+    <section class="demo-section" id="live-example">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Interactive Portfolio Example</span>
+          <h2>Test the Exact Experience Your Customers Will Love</h2>
+          <p>
+            Click around inside the live preview below — switch menu tabs, add dishes to the WhatsApp tray, and test the 5-star Google Review widget.
+          </p>
+        </div>
+
+        <div>
+          <div class="demo-toolbar">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <strong style="font-size:0.92rem;">Live Example: Saffron &amp; Ember</strong>
+              <div class="device-switch">
+                <button type="button" class="device-btn active" data-mode="desktop">Desktop View</button>
+                <button type="button" class="device-btn" data-mode="mobile">Mobile View</button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="#" data-demo-link="pitch" class="btn btn-ghost btn-sm">Customize With Your Name</a>
+              <a href="#" data-demo-link="demo" target="_blank" rel="noopener" class="btn btn-accent btn-sm">Open Fullscreen Demo ↗</a>
+            </div>
+          </div>
+
+          <div class="demo-stage">
+            <iframe
+              
+              title="Live Interactive Restaurant Landing Page Example"
+              class="demo-frame"
+              id="demo-frame"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Deliverables -->
+    <section id="deliverables">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Built For Real Restaurant Revenue</span>
+          <h2>Everything Included In Your Launch</h2>
+          <p>No complicated dashboards or monthly software headaches — everything runs on the phone you already carry.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">🎟️</div>
+            <h3>Walk-In Welcome Offer</h3>
+            <p>Turns online browsers into seated walk-ins with a redeemable first-visit perk code shown right at the table.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>5★ Review Magnet &amp; Shield</h3>
+            <p>4–5★ ratings go straight to Google Maps with a dessert reward; 1–3★ ratings route privately to the owner's WhatsApp.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💬</div>
+            <h3>WhatsApp Menu &amp; Table Tray</h3>
+            <p>Diners browse signature dishes, select quantities, and send pre-formatted table holds or takeaway orders in one tap.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🎂</div>
+            <h3>Birthday &amp; Group Catering</h3>
+            <p>Captures high-ticket family dinners, birthday tables, and office lunch boxes with pre-filled WhatsApp inquiry buttons.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🕒</div>
+            <h3>Live "Open Now" &amp; Directions</h3>
+            <p>Shows real-time open status, landmark shortcuts, parking tips, and 1-tap Google Maps navigation.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⚡</div>
+            <h3>48-Hour Done-For-You Setup</h3>
+            <p>Just send me your menu photos, address, and WhatsApp number — I write the copy, design the page, and launch it for you.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Packages -->
+    <section id="pricing" style="background: var(--bg-soft);">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Simple, Transparent Pricing</span>
+          <h2>Choose the Package That Fits Your Kitchen</h2>
+          <p>Even 2 extra tables a week cover your investment. Pay once, keep 100% of your direct orders forever.</p>
+        </div>
+
+        <div class="pricing-grid" id="pricing-grid">
+          <!-- Populated dynamically from agency-config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Common Questions</span>
+          <h2>Quick Answers Before We Start</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>We already get walk-in customers — why do we need a landing page?</summary>
+            <p>
+              Walk-in traffic alone leaves weekday lunches and slow evenings empty. Your landing page captures nearby people searching Google Maps, gives them a reason to walk in today (Welcome Pass), and collects 5-star Google reviews from your existing happy walk-ins so you rank above competitors.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do I need special software or a POS integration?</summary>
+            <p>
+              Not at all. Every table hold, takeaway order, birthday inquiry, and private feedback message lands directly on your existing WhatsApp in a clean, readable format.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How fast will my restaurant page be live?</summary>
+            <p>
+              Within 48 hours after you share your menu, prices, WhatsApp number, and location details on WhatsApp.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I see how it looks with my own restaurant name first?</summary>
+            <p>
+              Yes! Click <a href="#" data-demo-link="pitch" style="color:var(--accent); font-weight:700; text-decoration:underline;">Customize With Your Name</a> to preview the live demo with your restaurant's name, offer, and WhatsApp number right now, or message me for a custom mockup.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#fff; font-size:1.05rem;" id="footer-name">TableFill Studio</strong>
+        <div style="font-size:0.84rem; margin-top:4px;" id="footer-contact">hello@tablefillstudio.com • +91 98765 43210</div>
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="#" data-demo-link="demo" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">View Full Demo ↗</a>
+        <button type="button" class="btn btn-wa btn-sm" id="footer-wa-btn">Message Me on WhatsApp →</button>
+      </div>
+    </div>
+  </footer>
+
+  
+  
+
+
+<div class="demo-overlay" id="demo-overlay">
+  <div class="overlay-bar"><strong id="overlay-title"></strong><button type="button" class="btn btn-ghost btn-sm" id="overlay-close">&#10005; Close</button></div>
+  <iframe id="overlay-frame" title="Restaurant demo fullscreen"></iframe>
+</div>
+
+<script>
+/* ===== Built-in demo restaurant + ROI pitch page (do not edit) ===== */
+var DEMO_DOC = "\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"UTF-8\" />\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n\u003ctitle>Saffron &amp; Ember \u2014 Fresh Off the Grill. Ready When You Walk In.\u003c/title>\n\u003clink rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\u003clink rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n\u003clink href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\" />\n\u003cstyle>/* ==========================================================================\n   SAFFRON & EMBER \u2014 WARM EDITORIAL RESTAURANT DESIGN SYSTEM\n   ========================================================================== */\n:root {\n  --bg-dark: #120f0d;\n  --bg-elevated: #1c1714;\n  --bg-cream: #faf5ee;\n  --bg-cream-alt: #f2e8da;\n  --surface-card: #ffffff;\n\n  --text-light: #fdf9f3;\n  --text-muted-light: #cbbba8;\n  --text-dark: #1d1714;\n  --text-muted-dark: #63554b;\n\n  --accent: #d95d39;\n  --accent-hover: #bf4a28;\n  --gold: #d4a13e;\n  --gold-soft: rgba(212, 161, 62, 0.16);\n  --whatsapp: #25d366;\n  --whatsapp-dark: #169c49;\n\n  --border-light: rgba(255, 255, 255, 0.12);\n  --border-dark: rgba(29, 23, 20, 0.1);\n\n  --radius-sm: 10px;\n  --radius-md: 16px;\n  --radius-lg: 24px;\n  --radius-pill: 999px;\n\n  --shadow-soft: 0 12px 32px rgba(18, 15, 13, 0.08);\n  --shadow-strong: 0 24px 60px rgba(0, 0, 0, 0.35);\n\n  --font-display: \"Playfair Display\", Georgia, serif;\n  --font-sans: \"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n}\n\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nhtml {\n  scroll-behavior: smooth;\n}\n\nbody {\n  margin: 0;\n  font-family: var(--font-sans);\n  color: var(--text-dark);\n  background-color: var(--bg-cream);\n  line-height: 1.6;\n  -webkit-font-smoothing: antialiased;\n  overflow-x: hidden;\n}\n\nimg {\n  max-width: 100%;\n  display: block;\n}\n\na {\n  color: inherit;\n  text-decoration: none;\n}\n\nbutton {\n  font-family: inherit;\n  cursor: pointer;\n}\n\n.container {\n  width: min(1160px, 92%);\n  margin-inline: auto;\n}\n\n/* Top Offer Ticker */\n.offer-banner {\n  background: linear-gradient(90deg, #b84423, #d95d39, #c9862b);\n  color: #fff;\n  padding: 10px 16px;\n  font-size: 0.88rem;\n  font-weight: 600;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  flex-wrap: wrap;\n  text-align: center;\n}\n\n.offer-banner .offer-pill {\n  background: rgba(18, 15, 13, 0.28);\n  padding: 3px 10px;\n  border-radius: var(--radius-pill);\n  font-size: 0.76rem;\n  letter-spacing: 0.05em;\n  text-transform: uppercase;\n}\n\n.offer-banner .offer-cta {\n  background: #fff;\n  color: #b84423;\n  padding: 4px 12px;\n  border-radius: var(--radius-pill);\n  font-weight: 700;\n  font-size: 0.8rem;\n  transition: transform 0.2s ease;\n}\n\n.offer-banner .offer-cta:hover {\n  transform: translateY(-1px);\n}\n\n/* Sticky Navigation */\n.site-header {\n  position: sticky;\n  top: 0;\n  z-index: 60;\n  background: rgba(18, 15, 13, 0.88);\n  backdrop-filter: blur(14px);\n  border-bottom: 1px solid var(--border-light);\n  color: var(--text-light);\n}\n\n.nav-inner {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 14px 0;\n  gap: 16px;\n}\n\n.brand {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n\n.brand-mark {\n  width: 40px;\n  height: 40px;\n  border-radius: 12px;\n  background: linear-gradient(135deg, var(--accent), var(--gold));\n  display: grid;\n  place-items: center;\n  font-family: var(--font-display);\n  font-weight: 700;\n  font-size: 1.25rem;\n  color: #fff;\n  flex-shrink: 0;\n}\n\n.brand-name {\n  font-family: var(--font-display);\n  font-size: 1.25rem;\n  font-weight: 700;\n  line-height: 1.1;\n}\n\n.brand-sub {\n  font-size: 0.72rem;\n  color: var(--text-muted-light);\n  letter-spacing: 0.04em;\n  text-transform: uppercase;\n}\n\n.nav-links {\n  display: flex;\n  align-items: center;\n  gap: 24px;\n  font-size: 0.92rem;\n  color: var(--text-muted-light);\n}\n\n.nav-links a:hover {\n  color: #fff;\n}\n\n.nav-actions {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n\n.status-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 0.78rem;\n  font-weight: 600;\n  padding: 6px 12px;\n  border-radius: var(--radius-pill);\n  background: rgba(37, 211, 102, 0.14);\n  color: #7bf0a6;\n  border: 1px solid rgba(37, 211, 102, 0.3);\n}\n\n.status-pill.closed {\n  background: rgba(212, 161, 62, 0.14);\n  color: #f3cc7a;\n  border-color: rgba(212, 161, 62, 0.3);\n}\n\n.status-dot {\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: currentColor;\n  animation: pulse 1.8s infinite;\n}\n\n@keyframes pulse {\n  0%, 100% { opacity: 1; transform: scale(1); }\n  50% { opacity: 0.45; transform: scale(1.25); }\n}\n\n/* Buttons */\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  padding: 13px 22px;\n  border-radius: var(--radius-pill);\n  font-weight: 700;\n  font-size: 0.95rem;\n  border: none;\n  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;\n}\n\n.btn:hover {\n  transform: translateY(-2px);\n}\n\n.btn-sm {\n  padding: 9px 16px;\n  font-size: 0.84rem;\n}\n\n.btn-whatsapp {\n  background: var(--whatsapp);\n  color: #092614;\n  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.28);\n}\n\n.btn-whatsapp:hover {\n  background: #2be370;\n}\n\n.btn-accent {\n  background: var(--accent);\n  color: #fff;\n  box-shadow: 0 10px 26px rgba(217, 93, 57, 0.32);\n}\n\n.btn-accent:hover {\n  background: var(--accent-hover);\n}\n\n.btn-glass {\n  background: rgba(255, 255, 255, 0.12);\n  color: #fff;\n  border: 1px solid rgba(255, 255, 255, 0.24);\n  backdrop-filter: blur(8px);\n}\n\n.btn-glass:hover {\n  background: rgba(255, 255, 255, 0.2);\n}\n\n.btn-outline-dark {\n  background: transparent;\n  color: var(--text-dark);\n  border: 1.5px solid rgba(29, 23, 20, 0.22);\n}\n\n.btn-outline-dark:hover {\n  background: rgba(29, 23, 20, 0.05);\n}\n\n/* Hero Section */\n.hero {\n  position: relative;\n  min-height: 86vh;\n  display: flex;\n  align-items: center;\n  background: var(--bg-dark);\n  color: var(--text-light);\n  overflow: hidden;\n  padding: 68px 0 84px;\n}\n\n.hero-bg {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  opacity: 0.48;\n  transform: scale(1.03);\n}\n\n.hero-overlay {\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(\n    95deg,\n    rgba(18, 15, 13, 0.94) 0%,\n    rgba(18, 15, 13, 0.78) 52%,\n    rgba(18, 15, 13, 0.45) 100%\n  );\n}\n\n.hero-grid {\n  position: relative;\n  z-index: 2;\n  display: grid;\n  grid-template-columns: 1.25fr 0.85fr;\n  gap: 44px;\n  align-items: center;\n}\n\n.hero-eyebrow {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 14px;\n  border-radius: var(--radius-pill);\n  background: var(--gold-soft);\n  border: 1px solid rgba(212, 161, 62, 0.35);\n  color: #f4cb77;\n  font-size: 0.82rem;\n  font-weight: 600;\n  margin-bottom: 18px;\n}\n\n.hero h1 {\n  font-family: var(--font-display);\n  font-size: clamp(2.4rem, 4.8vw, 4.1rem);\n  line-height: 1.08;\n  margin: 0 0 18px;\n  letter-spacing: -0.02em;\n}\n\n.hero-lead {\n  font-size: 1.1rem;\n  color: #e4d8ca;\n  max-width: 560px;\n  margin: 0 0 28px;\n}\n\n.hero-ctas {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  margin-bottom: 28px;\n}\n\n.hero-trust-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 20px;\n  padding-top: 18px;\n  border-top: 1px solid var(--border-light);\n  font-size: 0.88rem;\n  color: var(--text-muted-light);\n}\n\n.hero-trust-item strong {\n  color: #fff;\n  display: block;\n  font-size: 1rem;\n}\n\n/* Hero Walk-In Pass Card */\n.walkin-card {\n  background: rgba(28, 23, 20, 0.86);\n  backdrop-filter: blur(18px);\n  border: 1px solid rgba(212, 161, 62, 0.35);\n  border-radius: var(--radius-lg);\n  padding: 28px;\n  box-shadow: var(--shadow-strong);\n  position: relative;\n}\n\n.walkin-card::before {\n  content: \"\";\n  position: absolute;\n  inset: -1px;\n  border-radius: var(--radius-lg);\n  padding: 1px;\n  background: linear-gradient(135deg, rgba(212, 161, 62, 0.6), rgba(217, 93, 57, 0.2));\n  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);\n  -webkit-mask-composite: xor;\n  mask-composite: exclude;\n  pointer-events: none;\n}\n\n.walkin-badge {\n  display: inline-block;\n  font-size: 0.74rem;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 0.08em;\n  color: var(--gold);\n  margin-bottom: 8px;\n}\n\n.walkin-card h2 {\n  font-family: var(--font-display);\n  font-size: 1.55rem;\n  margin: 0 0 8px;\n  line-height: 1.25;\n}\n\n.walkin-card p {\n  font-size: 0.9rem;\n  color: var(--text-muted-light);\n  margin: 0 0 18px;\n}\n\n.pass-code-box {\n  background: rgba(255, 255, 255, 0.06);\n  border: 1px dashed rgba(212, 161, 62, 0.55);\n  border-radius: var(--radius-sm);\n  padding: 12px 16px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 18px;\n}\n\n.pass-code {\n  font-family: monospace;\n  font-size: 1.1rem;\n  font-weight: 700;\n  letter-spacing: 0.08em;\n  color: #f4cb77;\n}\n\n.quick-hold-form {\n  display: grid;\n  gap: 10px;\n}\n\n.quick-hold-row {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 10px;\n}\n\n.input-dark {\n  width: 100%;\n  padding: 11px 14px;\n  border-radius: var(--radius-sm);\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  background: rgba(255, 255, 255, 0.07);\n  color: #fff;\n  font-family: inherit;\n  font-size: 0.9rem;\n}\n\n.input-dark option {\n  color: var(--text-dark);\n}\n\n/* Section Commons */\nsection {\n  padding: 78px 0;\n}\n\n.section-header {\n  text-align: center;\n  max-width: 660px;\n  margin: 0 auto 48px;\n}\n\n.section-kicker {\n  display: inline-block;\n  font-size: 0.78rem;\n  font-weight: 700;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  color: var(--accent);\n  margin-bottom: 10px;\n}\n\n.section-header h2 {\n  font-family: var(--font-display);\n  font-size: clamp(1.9rem, 3.2vw, 2.7rem);\n  margin: 0 0 12px;\n  line-height: 1.15;\n}\n\n.section-header p {\n  color: var(--text-muted-dark);\n  margin: 0;\n  font-size: 1.02rem;\n}\n\n/* 3 Pillars Grid */\n.pillars-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 22px;\n}\n\n.pillar-card {\n  background: var(--surface-card);\n  border: 1px solid var(--border-dark);\n  border-radius: var(--radius-md);\n  padding: 28px;\n  box-shadow: var(--shadow-soft);\n}\n\n.pillar-icon {\n  width: 48px;\n  height: 48px;\n  border-radius: 14px;\n  background: var(--bg-cream-alt);\n  display: grid;\n  place-items: center;\n  font-size: 1.45rem;\n  margin-bottom: 16px;\n}\n\n.pillar-card h3 {\n  font-size: 1.15rem;\n  margin: 0 0 8px;\n}\n\n.pillar-card p {\n  margin: 0;\n  color: var(--text-muted-dark);\n  font-size: 0.94rem;\n}\n\n/* Menu Section */\n.menu-section {\n  background: var(--bg-cream-alt);\n}\n\n.menu-tabs {\n  display: flex;\n  justify-content: center;\n  flex-wrap: wrap;\n  gap: 10px;\n  margin-bottom: 34px;\n}\n\n.tab-btn {\n  padding: 9px 18px;\n  border-radius: var(--radius-pill);\n  border: 1px solid rgba(29, 23, 20, 0.16);\n  background: #fff;\n  color: var(--text-dark);\n  font-weight: 600;\n  font-size: 0.88rem;\n  transition: all 0.2s ease;\n}\n\n.tab-btn.active {\n  background: var(--bg-dark);\n  color: #fff;\n  border-color: var(--bg-dark);\n}\n\n.menu-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 24px;\n}\n\n.dish-card {\n  background: #fff;\n  border-radius: var(--radius-md);\n  overflow: hidden;\n  border: 1px solid var(--border-dark);\n  box-shadow: var(--shadow-soft);\n  display: flex;\n  flex-direction: column;\n  transition: transform 0.25s ease;\n}\n\n.dish-card:hover {\n  transform: translateY(-4px);\n}\n\n.dish-media {\n  position: relative;\n  height: 210px;\n  overflow: hidden;\n}\n\n.dish-media img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  transition: transform 0.4s ease;\n}\n\n.dish-card:hover .dish-media img {\n  transform: scale(1.06);\n}\n\n.dish-tag {\n  position: absolute;\n  top: 12px;\n  left: 12px;\n  background: rgba(18, 15, 13, 0.84);\n  color: #f4cb77;\n  padding: 5px 11px;\n  border-radius: var(--radius-pill);\n  font-size: 0.74rem;\n  font-weight: 700;\n}\n\n.dish-body {\n  padding: 20px;\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n}\n\n.dish-top {\n  display: flex;\n  justify-content: space-between;\n  align-items: flex-start;\n  gap: 12px;\n  margin-bottom: 8px;\n}\n\n.dish-top h3 {\n  font-family: var(--font-display);\n  font-size: 1.2rem;\n  margin: 0;\n  line-height: 1.25;\n}\n\n.dish-price {\n  font-weight: 800;\n  font-size: 1.08rem;\n  color: var(--accent);\n  white-space: nowrap;\n}\n\n.dish-desc {\n  font-size: 0.9rem;\n  color: var(--text-muted-dark);\n  margin: 0 0 18px;\n  flex: 1;\n}\n\n.dish-actions {\n  display: flex;\n  gap: 8px;\n}\n\n.add-tray-btn {\n  flex: 1;\n  padding: 10px 14px;\n  border-radius: var(--radius-pill);\n  border: 1.5px solid var(--bg-dark);\n  background: transparent;\n  font-weight: 700;\n  font-size: 0.86rem;\n  transition: all 0.2s ease;\n}\n\n.add-tray-btn:hover,\n.add-tray-btn.added {\n  background: var(--bg-dark);\n  color: #fff;\n}\n\n/* Google Review Booster Section */\n.reviews-section {\n  background: var(--bg-dark);\n  color: var(--text-light);\n}\n\n.reviews-section .section-header p {\n  color: var(--text-muted-light);\n}\n\n.reviews-layout {\n  display: grid;\n  grid-template-columns: 1.15fr 0.85fr;\n  gap: 32px;\n  align-items: start;\n}\n\n.review-cards-stack {\n  display: grid;\n  gap: 16px;\n}\n\n.review-card {\n  background: var(--bg-elevated);\n  border: 1px solid var(--border-light);\n  border-radius: var(--radius-md);\n  padding: 22px;\n}\n\n.review-stars {\n  color: var(--gold);\n  letter-spacing: 2px;\n  margin-bottom: 8px;\n  font-size: 1rem;\n}\n\n.review-card p {\n  margin: 0 0 12px;\n  color: #ede4d9;\n  font-size: 0.96rem;\n}\n\n.review-author {\n  font-size: 0.82rem;\n  color: var(--text-muted-light);\n  font-weight: 600;\n}\n\n/* Smart Reputation Shield Widget */\n.review-magnet-box {\n  background: linear-gradient(160deg, #241d19, #181310);\n  border: 1px solid rgba(212, 161, 62, 0.4);\n  border-radius: var(--radius-lg);\n  padding: 28px;\n  text-align: center;\n}\n\n.review-magnet-box h3 {\n  font-family: var(--font-display);\n  font-size: 1.5rem;\n  margin: 0 0 8px;\n}\n\n.review-magnet-box .subtitle {\n  color: var(--text-muted-light);\n  font-size: 0.9rem;\n  margin: 0 0 20px;\n}\n\n.star-picker {\n  display: flex;\n  justify-content: center;\n  gap: 10px;\n  margin-bottom: 18px;\n}\n\n.star-btn {\n  width: 48px;\n  height: 48px;\n  border-radius: 12px;\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  background: rgba(255, 255, 255, 0.06);\n  color: #9e9185;\n  font-size: 1.5rem;\n  transition: all 0.2s ease;\n}\n\n.star-btn.lit,\n.star-btn:hover {\n  color: #ffc845;\n  background: rgba(212, 161, 62, 0.2);\n  border-color: var(--gold);\n  transform: scale(1.06);\n}\n\n.review-outcome {\n  background: rgba(255, 255, 255, 0.06);\n  border-radius: var(--radius-md);\n  padding: 18px;\n  margin-top: 12px;\n  text-align: left;\n  display: none;\n}\n\n.review-outcome.visible {\n  display: block;\n}\n\n.review-outcome h4 {\n  margin: 0 0 6px;\n  font-size: 1.02rem;\n}\n\n.review-outcome p {\n  margin: 0 0 14px;\n  font-size: 0.88rem;\n  color: var(--text-muted-light);\n}\n\n/* Group & Party Catering Banner */\n.events-box {\n  background: linear-gradient(135deg, #1d1714, #2c211a);\n  color: var(--text-light);\n  border-radius: var(--radius-lg);\n  padding: 44px;\n  display: grid;\n  grid-template-columns: 1.2fr 0.8fr;\n  gap: 32px;\n  align-items: center;\n  box-shadow: var(--shadow-strong);\n}\n\n.events-box h2 {\n  font-family: var(--font-display);\n  font-size: clamp(1.7rem, 2.8vw, 2.3rem);\n  margin: 0 0 12px;\n}\n\n.events-box p {\n  color: var(--text-muted-light);\n  margin: 0 0 22px;\n}\n\n.event-chips {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n\n.event-chip {\n  background: rgba(255, 255, 255, 0.09);\n  border: 1px solid rgba(255, 255, 255, 0.18);\n  color: #fff;\n  padding: 10px 16px;\n  border-radius: var(--radius-pill);\n  font-size: 0.86rem;\n  font-weight: 600;\n  transition: all 0.2s ease;\n}\n\n.event-chip:hover {\n  background: var(--accent);\n  border-color: var(--accent);\n}\n\n/* Location & Atmosphere */\n.location-grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 36px;\n  align-items: center;\n}\n\n.location-photo {\n  border-radius: var(--radius-lg);\n  overflow: hidden;\n  box-shadow: var(--shadow-soft);\n  position: relative;\n}\n\n.location-photo img {\n  width: 100%;\n  height: 410px;\n  object-fit: cover;\n}\n\n.location-badge {\n  position: absolute;\n  bottom: 16px;\n  left: 16px;\n  right: 16px;\n  background: rgba(18, 15, 13, 0.86);\n  backdrop-filter: blur(10px);\n  color: #fff;\n  padding: 14px 18px;\n  border-radius: var(--radius-md);\n  font-size: 0.88rem;\n}\n\n.info-list {\n  display: grid;\n  gap: 16px;\n  margin: 22px 0 28px;\n}\n\n.info-item {\n  display: flex;\n  gap: 14px;\n  align-items: flex-start;\n  background: #fff;\n  padding: 16px;\n  border-radius: var(--radius-md);\n  border: 1px solid var(--border-dark);\n}\n\n.info-item span {\n  font-size: 1.3rem;\n}\n\n.info-item strong {\n  display: block;\n  margin-bottom: 2px;\n}\n\n.info-item small {\n  color: var(--text-muted-dark);\n  font-size: 0.88rem;\n}\n\n/* Floating WhatsApp & Inquiry Tray */\n.floating-bar {\n  position: fixed;\n  bottom: 18px;\n  left: 50%;\n  transform: translateX(-50%);\n  width: min(740px, 94%);\n  background: rgba(18, 15, 13, 0.94);\n  backdrop-filter: blur(14px);\n  color: #fff;\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  border-radius: var(--radius-pill);\n  padding: 10px 14px 10px 22px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  z-index: 80;\n  box-shadow: var(--shadow-strong);\n}\n\n.floating-summary {\n  font-size: 0.9rem;\n  font-weight: 600;\n}\n\n.floating-summary span {\n  color: var(--gold);\n}\n\n/* Modal Drawer for Inquiry Tray */\n.modal-backdrop {\n  position: fixed;\n  inset: 0;\n  background: rgba(0, 0, 0, 0.65);\n  backdrop-filter: blur(6px);\n  z-index: 100;\n  display: none;\n  place-items: center;\n  padding: 16px;\n}\n\n.modal-backdrop.open {\n  display: grid;\n}\n\n.modal-card {\n  width: min(500px, 100%);\n  background: #fff;\n  color: var(--text-dark);\n  border-radius: var(--radius-lg);\n  padding: 28px;\n  max-height: 90vh;\n  overflow-y: auto;\n  box-shadow: var(--shadow-strong);\n}\n\n.modal-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 16px;\n}\n\n.modal-header h3 {\n  font-family: var(--font-display);\n  margin: 0;\n  font-size: 1.45rem;\n}\n\n.close-btn {\n  width: 34px;\n  height: 34px;\n  border-radius: 50%;\n  border: none;\n  background: var(--bg-cream-alt);\n  font-size: 1.1rem;\n  font-weight: 700;\n}\n\n.tray-list {\n  display: grid;\n  gap: 10px;\n  margin-bottom: 18px;\n}\n\n.tray-row {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  background: var(--bg-cream);\n  padding: 10px 14px;\n  border-radius: var(--radius-sm);\n  font-size: 0.9rem;\n}\n\n.qty-controls {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.qty-btn {\n  width: 26px;\n  height: 26px;\n  border-radius: 50%;\n  border: 1px solid var(--border-dark);\n  background: #fff;\n  font-weight: 700;\n}\n\n.input-light {\n  width: 100%;\n  padding: 11px 14px;\n  border-radius: var(--radius-sm);\n  border: 1px solid rgba(29, 23, 20, 0.18);\n  background: var(--bg-cream);\n  font-family: inherit;\n  font-size: 0.92rem;\n  margin-bottom: 10px;\n}\n\n/* Footer */\n.site-footer {\n  background: #0d0b09;\n  color: var(--text-muted-light);\n  padding: 46px 0 96px;\n  border-top: 1px solid var(--border-light);\n}\n\n.footer-inner {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n}\n\n.owner-pitch-link {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding: 9px 16px;\n  border-radius: var(--radius-pill);\n  background: rgba(212, 161, 62, 0.14);\n  border: 1px solid rgba(212, 161, 62, 0.35);\n  color: #f4cb77;\n  font-size: 0.85rem;\n  font-weight: 700;\n}\n\n.owner-pitch-link:hover {\n  background: rgba(212, 161, 62, 0.25);\n}\n\n/* Responsive */\n@media (max-width: 960px) {\n  .hero-grid,\n  .reviews-layout,\n  .events-box,\n  .location-grid {\n    grid-template-columns: 1fr;\n  }\n\n  .pillars-grid,\n  .menu-grid {\n    grid-template-columns: repeat(2, 1fr);\n  }\n\n  .nav-links {\n    display: none;\n  }\n}\n\n@media (max-width: 640px) {\n  .pillars-grid,\n  .menu-grid,\n  .quick-hold-row {\n    grid-template-columns: 1fr;\n  }\n\n  .hero {\n    padding: 44px 0 60px;\n  }\n\n  .events-box {\n    padding: 28px 22px;\n  }\n\n  .status-pill {\n    display: none;\n  }\n}\n\u003c/style>\n\u003cstyle>\n    .pitch-hero {\n      background: linear-gradient(145deg, #14100e, #241a15);\n      color: var(--text-light);\n      padding: 64px 0;\n      border-bottom: 1px solid var(--border-light);\n    }\n\n    .pitch-grid {\n      display: grid;\n      grid-template-columns: 1.05fr 0.95fr;\n      gap: 32px;\n      align-items: start;\n    }\n\n    .roi-card,\n    .customizer-card {\n      background: #fff;\n      color: var(--text-dark);\n      border-radius: var(--radius-lg);\n      padding: 28px;\n      border: 1px solid var(--border-dark);\n      box-shadow: var(--shadow-soft);\n    }\n\n    .roi-output {\n      background: linear-gradient(135deg, #191411, #2a1e18);\n      color: #fff;\n      border-radius: var(--radius-md);\n      padding: 22px;\n      margin-top: 18px;\n      display: grid;\n      grid-template-columns: 1fr 1fr;\n      gap: 14px;\n    }\n\n    .roi-metric small {\n      color: var(--text-muted-light);\n      display: block;\n      font-size: 0.78rem;\n    }\n\n    .roi-metric strong {\n      font-size: 1.65rem;\n      color: var(--gold);\n      font-family: var(--font-display);\n    }\n\n    .slider-group {\n      margin-bottom: 16px;\n    }\n\n    .slider-head {\n      display: flex;\n      justify-content: space-between;\n      font-weight: 700;\n      font-size: 0.9rem;\n      margin-bottom: 6px;\n    }\n\n    input[type=\"range\"] {\n      width: 100%;\n      accent-color: var(--accent);\n    }\n\n    .compare-grid {\n      display: grid;\n      grid-template-columns: 1fr 1fr;\n      gap: 24px;\n    }\n\n    .compare-box {\n      padding: 28px;\n      border-radius: var(--radius-md);\n      border: 1px solid var(--border-dark);\n    }\n\n    .compare-bad {\n      background: #fff5f3;\n      border-color: rgba(217, 93, 57, 0.25);\n    }\n\n    .compare-good {\n      background: #f2fbf5;\n      border-color: rgba(22, 156, 73, 0.3);\n    }\n\n    .compare-box ul {\n      padding-left: 18px;\n      display: grid;\n      gap: 10px;\n      margin: 14px 0 0;\n      font-size: 0.94rem;\n    }\n\n    @media (max-width: 900px) {\n      .pitch-grid,\n      .compare-grid {\n        grid-template-columns: 1fr;\n      }\n    }\n  \u003c/style>\n\u003cstyle>\n[hidden]{display:none!important}\n.dish-media,.location-photo{background:linear-gradient(135deg,#3a2a20,#d95d39 70%,#d4a13e)}\n.location-photo{min-height:410px}\n.dish-media::before,.location-photo::before{content:\"\\1F37D\\FE0F\";position:absolute;inset:0;display:grid;place-items:center;font-size:3.2rem;opacity:.55}\n.dish-media img,.location-photo img{position:relative;z-index:1}\n.dish-tag,.location-badge{z-index:2}\n\u003c/style>\n\u003cscript>document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')t.style.visibility='hidden';},true);\u003c/script>\n\u003c/head>\u003cbody>\n\u003cdiv id=\"view-demo\">\n  \u003c!-- Walk-In Footfall Magnet Banner -->\n  \u003cdiv class=\"offer-banner\">\n    \u003cspan class=\"offer-pill\" id=\"offer-badge\">Walk-In Welcome Gift\u003c/span>\n    \u003cspan id=\"offer-title\">Show This Screen at Your Table for a FREE Crispy Starter\u003c/span>\n    \u003ca href=\"#walkin-pass\" class=\"offer-cta\">Claim Offer \u2192\u003c/a>\n  \u003c/div>\n\n  \u003c!-- Sticky Navigation -->\n  \u003cheader class=\"site-header\">\n    \u003cdiv class=\"container nav-inner\">\n      \u003ca href=\"#\" class=\"brand\">\n        \u003cdiv class=\"brand-mark\" id=\"brand-mark\">S\u003c/div>\n        \u003cdiv>\n          \u003cdiv class=\"brand-name\" id=\"brand-name\">Saffron &amp; Ember\u003c/div>\n          \u003cdiv class=\"brand-sub\" id=\"brand-sub\">Wood-Fired Kitchen &amp; Bistro\u003c/div>\n        \u003c/div>\n      \u003c/a>\n\n      \u003cnav class=\"nav-links\" aria-label=\"Main navigation\">\n        \u003ca href=\"#menu\">Menu\u003c/a>\n        \u003ca href=\"#reviews\">Reviews\u003c/a>\n        \u003ca href=\"#events\">Parties &amp; Combos\u003c/a>\n        \u003ca href=\"#visit\">Directions\u003c/a>\n      \u003c/nav>\n\n      \u003cdiv class=\"nav-actions\">\n        \u003cdiv class=\"status-pill\" id=\"live-status-pill\">\n          \u003cspan class=\"status-dot\">\u003c/span>\n          \u003cspan id=\"live-status-text\">Open Now\u003c/span>\n        \u003c/div>\n        \u003ca href=\"#walkin-pass\" class=\"btn btn-whatsapp btn-sm\" id=\"nav-wa-btn\">\n          WhatsApp Table\n        \u003c/a>\n      \u003c/div>\n    \u003c/div>\n  \u003c/header>\n\n  \u003cmain>\n    \u003c!-- Hero Section -->\n    \u003csection class=\"hero\">\n      \u003cimg\n        src=\"assets/hero-feast.jpg\"\n        alt=\"Warm candlelit table with signature grilled dishes\"\n        class=\"hero-bg\"\n        id=\"hero-img\"\n      />\n      \u003cdiv class=\"hero-overlay\">\u003c/div>\n\n      \u003cdiv class=\"container hero-grid\">\n        \u003cdiv>\n          \u003cdiv class=\"hero-eyebrow\">\n            \u003cspan>\u2605 \u003cstrong id=\"hero-rating\">4.9\u003c/strong> (\u003cspan id=\"hero-review-count\">380+\u003c/span> Google Reviews)\u003c/span>\n            \u003cspan>\u2022\u003c/span>\n            \u003cspan id=\"hero-city\">Indiranagar, Bengaluru\u003c/span>\n          \u003c/div>\n\n          \u003ch1 id=\"hero-tagline\">Fresh Off the Grill. Ready When You Walk In.\u003c/h1>\n          \u003cp class=\"hero-lead\" id=\"hero-subtext\">\n            Skip the 30% delivery app markups. Enjoy sizzling chef platters, cozy evening tables, and instant WhatsApp table holds \u2014 just 2 minutes from City Center.\n          \u003c/p>\n\n          \u003cdiv class=\"hero-ctas\">\n            \u003ca href=\"#menu\" class=\"btn btn-accent\">Explore Menu &amp; Combos\u003c/a>\n            \u003cbutton type=\"button\" class=\"btn btn-whatsapp\" id=\"hero-wa-btn\">\n              Hold a Table on WhatsApp\n            \u003c/button>\n            \u003ca href=\"#\" target=\"_blank\" rel=\"noopener\" class=\"btn btn-glass\" id=\"hero-maps-btn\">\n              Directions\n            \u003c/a>\n          \u003c/div>\n\n          \u003cdiv class=\"hero-trust-row\">\n            \u003cdiv class=\"hero-trust-item\">\n              \u003cstrong>Zero Waiting\u003c/strong>\n              10-sec WhatsApp table hold\n            \u003c/div>\n            \u003cdiv class=\"hero-trust-item\">\n              \u003cstrong>Save Up to 30%\u003c/strong>\n              Direct dine-in &amp; pickup prices\n            \u003c/div>\n            \u003cdiv class=\"hero-trust-item\">\n              \u003cstrong>Walk-In Friendly\u003c/strong>\n              \u003cspan id=\"hero-landmark\">2 min walk \u2022 Free parking\u003c/span>\n            \u003c/div>\n          \u003c/div>\n        \u003c/div>\n\n        \u003c!-- Instant Walk-In Pass & Quick WhatsApp Hold -->\n        \u003caside class=\"walkin-card\" id=\"walkin-pass\">\n          \u003cspan class=\"walkin-badge\" id=\"card-offer-badge\">Walk-In Welcome Pass\u003c/span>\n          \u003ch2 id=\"card-offer-title\">FREE Crispy Starter on Your First Walk-In\u003c/h2>\n          \u003cp id=\"card-offer-sub\">\n            Reserve a table or lock this perk on WhatsApp in 10 seconds \u2014 show this code when seated.\n          \u003c/p>\n\n          \u003cdiv class=\"pass-code-box\">\n            \u003cdiv>\n              \u003csmall style=\"color: var(--text-muted-light); display:block; font-size:0.72rem;\">YOUR DINE-IN CODE\u003c/small>\n              \u003cspan class=\"pass-code\" id=\"offer-code\">WALKIN-FREE\u003c/span>\n            \u003c/div>\n            \u003cbutton type=\"button\" class=\"btn btn-glass btn-sm\" id=\"copy-code-btn\">Copy\u003c/button>\n          \u003c/div>\n\n          \u003cform class=\"quick-hold-form\" id=\"quick-hold-form\">\n            \u003cinput\n              type=\"text\"\n              class=\"input-dark\"\n              id=\"hold-name\"\n              placeholder=\"Your Name (e.g. Rohan)\"\n              required\n            />\n            \u003cdiv class=\"quick-hold-row\">\n              \u003cselect class=\"input-dark\" id=\"hold-guests\">\n                \u003coption value=\"2 Guests\">2 Guests\u003c/option>\n                \u003coption value=\"3-4 Guests\">3\u20134 Guests\u003c/option>\n                \u003coption value=\"5-6 Guests\">5\u20136 Guests\u003c/option>\n                \u003coption value=\"7+ Group / Party\">7+ Group / Party\u003c/option>\n                \u003coption value=\"Quick Takeaway Pickup\">Quick Takeaway\u003c/option>\n              \u003c/select>\n              \u003cselect class=\"input-dark\" id=\"hold-time\">\n                \u003coption value=\"Walking in in 15 mins\">In 15 mins\u003c/option>\n                \u003coption value=\"Tonight 7:30 PM\">Tonight 7:30 PM\u003c/option>\n                \u003coption value=\"Tonight 8:30 PM\">Tonight 8:30 PM\u003c/option>\n                \u003coption value=\"Lunch Today\">Lunch Today\u003c/option>\n                \u003coption value=\"This Weekend\">This Weekend\u003c/option>\n              \u003c/select>\n            \u003c/div>\n            \u003cbutton type=\"submit\" class=\"btn btn-whatsapp\" style=\"width:100%;\">\n              Claim Offer &amp; Hold Table via WhatsApp \u2192\n            \u003c/button>\n          \u003c/form>\n        \u003c/aside>\n      \u003c/div>\n    \u003c/section>\n\n    \u003c!-- Why Diners Choose Direct Walk-In & WhatsApp -->\n    \u003csection>\n      \u003cdiv class=\"container\">\n        \u003cdiv class=\"section-header\">\n          \u003cspan class=\"section-kicker\">Better Than Delivery Apps\u003c/span>\n          \u003ch2>Why Locals Walk In Instead of Ordering Online\u003c/h2>\n          \u003cp>Hotter food, generous portions, zero platform fees, and personal hospitality every single visit.\u003c/p>\n        \u003c/div>\n\n        \u003cdiv class=\"pillars-grid\">\n          \u003carticle class=\"pillar-card\">\n            \u003cdiv class=\"pillar-icon\">\ud83d\udd25\u003c/div>\n            \u003ch3>Served Sizzling, Never Soggy\u003c/h3>\n            \u003cp>\n              Our wood-fired platters and crispy starters go straight from the grill to your table in minutes \u2014 never sitting in a delivery bag.\n            \u003c/p>\n          \u003c/article>\n\n          \u003carticle class=\"pillar-card\">\n            \u003cdiv class=\"pillar-icon\">\ud83d\udcac\u003c/div>\n            \u003ch3>10-Second WhatsApp Kitchen Line\u003c/h3>\n            \u003cp>\n              Coming with family or short on lunch time? Message our kitchen directly on WhatsApp so your table and food are ready when you step in.\n            \u003c/p>\n          \u003c/article>\n\n          \u003carticle class=\"pillar-card\">\n            \u003cdiv class=\"pillar-icon\">\ud83c\udf81\u003c/div>\n            \u003ch3>Direct Dine-In Perks &amp; Combos\u003c/h3>\n            \u003cp>\n              We pass the 30% app commission back to you through complimentary starters, loaded family combos, and birthday surprises.\n            \u003c/p>\n          \u003c/article>\n        \u003c/div>\n      \u003c/div>\n    \u003c/section>\n\n    \u003c!-- Interactive Menu + WhatsApp Pre-Order Builder -->\n    \u003csection class=\"menu-section\" id=\"menu\">\n      \u003cdiv class=\"container\">\n        \u003cdiv class=\"section-header\">\n          \u003cspan class=\"section-kicker\">Chef's Craving Menu\u003c/span>\n          \u003ch2>Most-Loved Dishes &amp; Value Combos\u003c/h2>\n          \u003cp>Tap \u003cstrong>\"+ Add to WhatsApp Inquiry\"\u003c/strong> on any dishes to hold a table or pre-order for pickup with zero commission.\u003c/p>\n        \u003c/div>\n\n        \u003cdiv class=\"menu-tabs\" id=\"menu-tabs\" role=\"tablist\">\n          \u003cbutton type=\"button\" class=\"tab-btn active\" data-category=\"All\">All Favorites\u003c/button>\n          \u003cbutton type=\"button\" class=\"tab-btn\" data-category=\"Chef's Specials\">Chef's Specials\u003c/button>\n          \u003cbutton type=\"button\" class=\"tab-btn\" data-category=\"Combos & Feasts\">Combos &amp; Feasts\u003c/button>\n          \u003cbutton type=\"button\" class=\"tab-btn\" data-category=\"Starters & Bites\">Starters &amp; Bites\u003c/button>\n          \u003cbutton type=\"button\" class=\"tab-btn\" data-category=\"Drinks & Desserts\">Drinks &amp; Desserts\u003c/button>\n        \u003c/div>\n\n        \u003cdiv class=\"menu-grid\" id=\"menu-grid\">\n          \u003c!-- Populated dynamically by app.js from config.js -->\n        \u003c/div>\n      \u003c/div>\n    \u003c/section>\n\n    \u003c!-- Google Reviews + Smart Reputation Booster -->\n    \u003csection class=\"reviews-section\" id=\"reviews\">\n      \u003cdiv class=\"container\">\n        \u003cdiv class=\"section-header\">\n          \u003cspan class=\"section-kicker\">Loved By Neighborhood Diners\u003c/span>\n          \u003ch2>Rated \u003cspan id=\"reviews-rating-num\">4.9\u003c/span> \u2605 on Google Maps\u003c/h2>\n          \u003cp>Real stories from walk-in guests \u2014 plus a 10-second way to share your experience and unlock a sweet reward.\u003c/p>\n        \u003c/div>\n\n        \u003cdiv class=\"reviews-layout\">\n          \u003cdiv class=\"review-cards-stack\" id=\"review-cards-stack\">\n            \u003c!-- Populated dynamically from config.js -->\n          \u003c/div>\n\n          \u003c!-- Smart Review Shield & Google Review Booster -->\n          \u003cdiv class=\"review-magnet-box\">\n            \u003cspan class=\"walkin-badge\">Table QR &amp; Diner Feedback\u003c/span>\n            \u003ch3>Dined With Us Recently?\u003c/h3>\n            \u003cp class=\"subtitle\">Tap a star rating below \u2014 4 &amp; 5 star ratings unlock a dessert treat on your next walk-in!\u003c/p>\n\n            \u003cdiv class=\"star-picker\" id=\"star-picker\" aria-label=\"Rate your experience from 1 to 5 stars\">\n              \u003cbutton type=\"button\" class=\"star-btn\" data-stars=\"1\" aria-label=\"1 star\">\u2605\u003c/button>\n              \u003cbutton type=\"button\" class=\"star-btn\" data-stars=\"2\" aria-label=\"2 stars\">\u2605\u003c/button>\n              \u003cbutton type=\"button\" class=\"star-btn\" data-stars=\"3\" aria-label=\"3 stars\">\u2605\u003c/button>\n              \u003cbutton type=\"button\" class=\"star-btn\" data-stars=\"4\" aria-label=\"4 stars\">\u2605\u003c/button>\n              \u003cbutton type=\"button\" class=\"star-btn\" data-stars=\"5\" aria-label=\"5 stars\">\u2605\u003c/button>\n            \u003c/div>\n\n            \u003c!-- 4-5 Star Outcome -->\n            \u003cdiv class=\"review-outcome\" id=\"outcome-happy\">\n              \u003ch4>\ud83c\udf89 You Made Our Kitchen Smile!\u003c/h4>\n              \u003cp>\n                Tap below to post your quick review on Google Maps. Show the confirmation screenshot on your next visit for a \u003cstrong>Free House Dessert (Code: SWEET10)\u003c/strong>!\n              \u003c/p>\n              \u003ca href=\"#\" target=\"_blank\" rel=\"noopener\" class=\"btn btn-whatsapp\" id=\"google-review-direct-btn\" style=\"width:100%;\">\n                Post 5\u2605 Review on Google Maps \u2192\n              \u003c/a>\n            \u003c/div>\n\n            \u003c!-- 1-3 Star Outcome (Private Recovery to Owner WhatsApp) -->\n            \u003cdiv class=\"review-outcome\" id=\"outcome-recover\">\n              \u003ch4>\ud83d\udc9b Help Us Make It Right Today\u003c/h4>\n              \u003cp>\n                We are sorry your visit wasn't 5-star perfect. Send a quick note directly to the Owner on WhatsApp \u2014 we personally respond and fix every issue.\n              \u003c/p>\n              \u003ctextarea\n                id=\"private-feedback-text\"\n                rows=\"3\"\n                class=\"input-dark\"\n                placeholder=\"Tell us what went wrong so we can fix it...\"\n                style=\"margin-bottom:10px;\"\n              >\u003c/textarea>\n              \u003cbutton type=\"button\" class=\"btn btn-accent\" id=\"send-private-feedback-btn\" style=\"width:100%;\">\n                Send Directly to Owner on WhatsApp \u2192\n              \u003c/button>\n            \u003c/div>\n          \u003c/div>\n        \u003c/div>\n      \u003c/div>\n    \u003c/section>\n\n    \u003c!-- Group Bookings, Birthdays & Bulk Takeaway -->\n    \u003csection id=\"events\">\n      \u003cdiv class=\"container\">\n        \u003cdiv class=\"events-box\">\n          \u003cdiv>\n            \u003cspan class=\"walkin-badge\">High-Value Group Bookings\u003c/span>\n            \u003ch2>Planning a Birthday, Family Dinner, or Office Lunch?\u003c/h2>\n            \u003cp>\n              Skip awkward restaurant calls. Tap any occasion to open a pre-filled WhatsApp inquiry for custom group pricing, reserved corner tables, and complimentary celebration dessert!\n            \u003c/p>\n            \u003cdiv class=\"event-chips\">\n              \u003cbutton type=\"button\" class=\"event-chip\" data-occasion=\"Birthday Dinner (6\u201312 Guests)\">\ud83c\udf82 Birthday Table\u003c/button>\n              \u003cbutton type=\"button\" class=\"event-chip\" data-occasion=\"Family Weekend Feast (5+ Guests)\">\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66 Family Dinner\u003c/button>\n              \u003cbutton type=\"button\" class=\"event-chip\" data-occasion=\"Office Team Lunch / Catering (10+ Boxes)\">\ud83d\udcbc Office Lunch Pack\u003c/button>\n              \u003cbutton type=\"button\" class=\"event-chip\" data-occasion=\"Custom Party Tray Takeaway\">\ud83e\udd61 Party Takeaway\u003c/button>\n            \u003c/div>\n          \u003c/div>\n\n          \u003cdiv style=\"background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:18px; padding:24px;\">\n            \u003cstrong style=\"display:block; font-size:1.1rem; margin-bottom:10px; color:#f4cb77;\">Group Perks Included:\u003c/strong>\n            \u003cul style=\"margin:0; padding-left:18px; color:#e4d8ca; display:grid; gap:8px; font-size:0.92rem;\">\n              \u003cli>Zero booking deposit for small groups\u003c/li>\n              \u003cli>Complimentary celebration cake plating\u003c/li>\n              \u003cli>Custom per-person combo menus on request\u003c/li>\n              \u003cli>Fast 5-minute WhatsApp confirmation\u003c/li>\n            \u003c/ul>\n          \u003c/div>\n        \u003c/div>\n      \u003c/div>\n    \u003c/section>\n\n    \u003c!-- Location, Atmosphere & Directions -->\n    \u003csection id=\"visit\" style=\"background: var(--bg-cream-alt);\">\n      \u003cdiv class=\"container location-grid\">\n        \u003cdiv class=\"location-photo\">\n          \u003cimg\n            src=\"assets/interior-cozy.jpg\"\n            alt=\"Warm cozy restaurant dining room ready for walk-in guests\"\n            id=\"interior-img\"\n          />\n          \u003cdiv class=\"location-badge\">\n            \u003cstrong id=\"loc-name\">Saffron &amp; Ember\u003c/strong> \u2022 Warm seating for couples, families &amp; groups\n          \u003c/div>\n        \u003c/div>\n\n        \u003cdiv>\n          \u003cspan class=\"section-kicker\">Walk In Tonight\u003c/span>\n          \u003ch2 style=\"font-family:var(--font-display); font-size:clamp(1.8rem,3vw,2.5rem); margin:0 0 10px;\">\n            Easy to Find. Worth Every Bite.\n          \u003c/h2>\n          \u003cp style=\"color:var(--text-muted-dark); margin:0;\">\n            No complicated parking or long waits. Tap for live Google Maps directions or ping us on WhatsApp before you leave home.\n          \u003c/p>\n\n          \u003cdiv class=\"info-list\">\n            \u003cdiv class=\"info-item\">\n              \u003cspan>\ud83d\udccd\u003c/span>\n              \u003cdiv>\n                \u003cstrong>Address &amp; Landmark\u003c/strong>\n                \u003csmall id=\"loc-address\">14, 100 Feet Road, Near Metro Pillar 42, Indiranagar\u003c/small>\u003cbr />\n                \u003csmall id=\"loc-landmark\" style=\"color:var(--accent); font-weight:600;\">2 min walk from Metro Station \u2022 Free Parking\u003c/small>\n              \u003c/div>\n            \u003c/div>\n\n            \u003cdiv class=\"info-item\">\n              \u003cspan>\ud83d\udd52\u003c/span>\n              \u003cdiv>\n                \u003cstrong>Opening Hours\u003c/strong>\n                \u003csmall id=\"loc-hours\">Daily: 11:00 AM \u2013 11:00 PM (Walk-ins always welcome)\u003c/small>\n              \u003c/div>\n            \u003c/div>\n\n            \u003cdiv class=\"info-item\">\n              \u003cspan>\ud83d\udcde\u003c/span>\n              \u003cdiv>\n                \u003cstrong>Direct Kitchen Phone &amp; WhatsApp\u003c/strong>\n                \u003csmall id=\"loc-phone\">+91 98765 43210\u003c/small>\n              \u003c/div>\n            \u003c/div>\n          \u003c/div>\n\n          \u003cdiv style=\"display:flex; flex-wrap:wrap; gap:12px;\">\n            \u003ca href=\"#\" target=\"_blank\" rel=\"noopener\" class=\"btn btn-accent\" id=\"loc-maps-btn\">\n              Open in Google Maps \u2192\n            \u003c/a>\n            \u003cbutton type=\"button\" class=\"btn btn-whatsapp\" id=\"loc-wa-btn\">\n              Message on WhatsApp\n            \u003c/button>\n          \u003c/div>\n        \u003c/div>\n      \u003c/div>\n    \u003c/section>\n  \u003c/main>\n\n  \u003c!-- Floating Bottom WhatsApp Inquiry Tray -->\n  \u003cdiv class=\"floating-bar\" id=\"floating-bar\">\n    \u003cdiv class=\"floating-summary\">\n      \u003cspan id=\"tray-count\">0 dishes\u003c/span> selected \u2022 \u003cspan id=\"tray-total\">Instant WhatsApp Inquiry\u003c/span>\n    \u003c/div>\n    \u003cbutton type=\"button\" class=\"btn btn-whatsapp btn-sm\" id=\"open-tray-btn\">\n      Review &amp; Send on WhatsApp \u2192\n    \u003c/button>\n  \u003c/div>\n\n  \u003c!-- WhatsApp Inquiry Tray Modal -->\n  \u003cdiv class=\"modal-backdrop\" id=\"tray-modal\" aria-hidden=\"true\">\n    \u003cdiv class=\"modal-card\">\n      \u003cdiv class=\"modal-header\">\n        \u003ch3>Your WhatsApp Kitchen Inquiry\u003c/h3>\n        \u003cbutton type=\"button\" class=\"close-btn\" id=\"close-tray-btn\" aria-label=\"Close\">\u00d7\u003c/button>\n      \u003c/div>\n\n      \u003cdiv id=\"tray-items-container\" class=\"tray-list\">\u003c/div>\n\n      \u003cform id=\"tray-send-form\">\n        \u003cinput type=\"text\" class=\"input-light\" id=\"tray-customer-name\" placeholder=\"Your Name\" required />\n        \u003cselect class=\"input-light\" id=\"tray-visit-type\">\n          \u003coption value=\"Dine-In (Hold Table + Pre-Order)\">Dine-In (Hold Table + Apply Free Starter Offer)\u003c/option>\n          \u003coption value=\"Quick Takeaway Pickup\">Quick Takeaway Pickup (Skip Wait)\u003c/option>\n          \u003coption value=\"Direct Local Delivery Inquiry\">Ask About Direct Local Delivery\u003c/option>\n        \u003c/select>\n        \u003cinput type=\"text\" class=\"input-light\" id=\"tray-arrival-time\" placeholder=\"Arrival Time & Guests (e.g. 8:00 PM, 4 people)\" />\n        \u003cbutton type=\"submit\" class=\"btn btn-whatsapp\" style=\"width:100%; margin-top:6px;\">\n          Send Order / Table Inquiry on WhatsApp \u2192\n        \u003c/button>\n      \u003c/form>\n    \u003c/div>\n  \u003c/div>\n\n  \u003cfooter class=\"site-footer\">\n    \u003cdiv class=\"container footer-inner\">\n      \u003cdiv>\n        \u003cstrong style=\"color:#fff; font-family:var(--font-display); font-size:1.15rem;\" id=\"footer-brand\">Saffron &amp; Ember\u003c/strong>\n        \u003cdiv style=\"font-size:0.84rem; margin-top:4px;\" id=\"footer-address\">14, 100 Feet Road, Indiranagar \u2022 Open Daily\u003c/div>\n      \u003c/div>\n\n      \u003ca href=\"#pitch\" class=\"owner-pitch-link\">\n        \ud83d\ude80 Restaurant Owner? See ROI &amp; Customize This Site \u2192\n      \u003c/a>\n    \u003c/div>\n  \u003c/footer>\n\u003c/div>\n\u003cdiv id=\"view-pitch\" hidden>\n  \u003cheader class=\"site-header\">\n    \u003cdiv class=\"container nav-inner\">\n      \u003ca href=\"#top\" class=\"brand\">\n        \u003cdiv class=\"brand-mark\">\u2605\u003c/div>\n        \u003cdiv>\n          \u003cdiv class=\"brand-name\">Restro Growth System\u003c/div>\n          \u003cdiv class=\"brand-sub\">Owner ROI &amp; Live Demo Studio\u003c/div>\n        \u003c/div>\n      \u003c/a>\n      \u003cdiv class=\"nav-actions\">\n        \u003ca href=\"#top\" class=\"btn btn-glass btn-sm\">\u2190 Back to Live Landing Page\u003c/a>\n      \u003c/div>\n    \u003c/div>\n  \u003c/header>\n\n  \u003csection class=\"pitch-hero\">\n    \u003cdiv class=\"container\">\n      \u003cspan class=\"hero-eyebrow\">For Restaurant Owners Who Think \"We Only Need Walk-Ins\"\u003c/span>\n      \u003ch1 style=\"font-family:var(--font-display); font-size:clamp(2rem,4vw,3.3rem); max-width:820px; margin:0 0 14px; line-height:1.12;\">\n        You Already Cook Great Food. This System Fills Your Empty Tables.\n      \u003c/h1>\n      \u003cp style=\"color:var(--text-muted-light); max-width:700px; font-size:1.05rem; margin:0;\">\n        Walk-in-only restaurants lose dozens of nearby diners every week because hungry locals check Google Maps &amp; photos before stepping out. This page turns local searchers into seated guests, 5-star Google reviews, and zero-commission WhatsApp bookings.\n      \u003c/p>\n    \u003c/div>\n  \u003c/section>\n\n  \u003csection>\n    \u003cdiv class=\"container\">\n      \u003cdiv class=\"section-header\">\n        \u003cspan class=\"section-kicker\">Before vs. After\u003c/span>\n        \u003ch2>Why \"Walk-In Only\" Leaves Money on the Table\u003c/h2>\n      \u003c/div>\n\n      \u003cdiv class=\"compare-grid\">\n        \u003cdiv class=\"compare-box compare-bad\">\n          \u003ch3 style=\"margin:0; color:#b84423;\">\u274c Relying Only on Random Walk-Ins\u003c/h3>\n          \u003cul>\n            \u003cli>Empty tables on Monday\u2013Thursday afternoons while rent &amp; staff costs stay fixed.\u003c/li>\n            \u003cli>Nearby diners search \u003cem>\"best food near me\"\u003c/em> and walk to competitors with better photos &amp; reviews.\u003c/li>\n            \u003cli>One upset customer leaves a public 1\u2605 Google review instead of telling you privately.\u003c/li>\n            \u003cli>Birthday groups &amp; office teams skip calling because they can't see menu combos or prices.\u003c/li>\n            \u003cli>Delivery apps take 25\u201330% commission out of every single order.\u003c/li>\n          \u003c/ul>\n        \u003c/div>\n\n        \u003cdiv class=\"compare-box compare-good\">\n          \u003ch3 style=\"margin:0; color:#137a3b;\">\u2705 With Your Restro Growth Landing Page\u003c/h3>\n          \u003cul>\n            \u003cli>\u003cstrong>Walk-In Welcome Pass:\u003c/strong> Turns online visitors into real foot traffic with a tracked dine-in perk.\u003c/li>\n            \u003cli>\u003cstrong>5\u2605 Google Review Magnet:\u003c/strong> Routes happy diners straight to Google Maps &amp; catches complaints privately on WhatsApp.\u003c/li>\n            \u003cli>\u003cstrong>10-Second WhatsApp Inquiry Tray:\u003c/strong> Customers build orders or hold tables straight on your existing phone \u2014 0% commission.\u003c/li>\n            \u003cli>\u003cstrong>Group &amp; Party Capture:\u003c/strong> Pre-filled WhatsApp inquiries for birthdays, family dinners &amp; office lunches.\u003c/li>\n            \u003cli>\u003cstrong>1-Tap Google Maps Directions:\u003c/strong> Shows open status, landmark cues &amp; parking so nobody gets lost.\u003c/li>\n          \u003c/ul>\n        \u003c/div>\n      \u003c/div>\n    \u003c/div>\n  \u003c/section>\n\n  \u003csection style=\"background: var(--bg-cream-alt);\">\n    \u003cdiv class=\"container pitch-grid\">\n      \u003c!-- Interactive ROI Calculator -->\n      \u003cdiv class=\"roi-card\">\n        \u003cspan class=\"section-kicker\">Instant Payback Math\u003c/span>\n        \u003ch2 style=\"font-family:var(--font-display); margin:0 0 8px;\">How Fast Does This Pay For Itself?\u003c/h2>\n        \u003cp style=\"color:var(--text-muted-dark); font-size:0.92rem; margin:0 0 22px;\">\n          Adjust the sliders to match your restaurant's real numbers:\n        \u003c/p>\n\n        \u003cdiv class=\"slider-group\">\n          \u003cdiv class=\"slider-head\">\n            \u003cspan>Average Bill Per Table\u003c/span>\n            \u003cspan id=\"roi-bill-val\">\u20b9850\u003c/span>\n          \u003c/div>\n          \u003cinput type=\"range\" id=\"roi-bill\" min=\"300\" max=\"3000\" step=\"50\" value=\"850\" />\n        \u003c/div>\n\n        \u003cdiv class=\"slider-group\">\n          \u003cdiv class=\"slider-head\">\n            \u003cspan>Extra Walk-Ins / WhatsApp Bookings Per Week\u003c/span>\n            \u003cspan id=\"roi-tables-val\">5 tables / wk\u003c/span>\n          \u003c/div>\n          \u003cinput type=\"range\" id=\"roi-tables\" min=\"1\" max=\"25\" step=\"1\" value=\"5\" />\n        \u003c/div>\n\n        \u003cdiv class=\"slider-group\">\n          \u003cdiv class=\"slider-head\">\n            \u003cspan>Party / Catering Orders Per Month\u003c/span>\n            \u003cspan id=\"roi-party-val\">2 orders / mo\u003c/span>\n          \u003c/div>\n          \u003cinput type=\"range\" id=\"roi-party\" min=\"0\" max=\"10\" step=\"1\" value=\"2\" />\n        \u003c/div>\n\n        \u003cdiv class=\"roi-output\">\n          \u003cdiv class=\"roi-metric\">\n            \u003csmall>Est. Extra Monthly Revenue\u003c/small>\n            \u003cstrong id=\"roi-monthly\">\u20b923,300\u003c/strong>\n          \u003c/div>\n          \u003cdiv class=\"roi-metric\">\n            \u003csmall>Est. Extra Yearly Revenue\u003c/small>\n            \u003cstrong id=\"roi-yearly\">\u20b92,79,600\u003c/strong>\n          \u003c/div>\n        \u003c/div>\n        \u003cp style=\"font-size:0.82rem; color:var(--text-muted-dark); margin:12px 0 0;\">\n          Even \u003cstrong>2 extra tables a week\u003c/strong> makes this page pure profit \u2014 and you pay zero per-order commission forever.\n        \u003c/p>\n      \u003c/div>\n\n      \u003c!-- 5-Second Live Client Customizer -->\n      \u003cdiv class=\"customizer-card\">\n        \u003cspan class=\"section-kicker\">5-Second Live Pitch Tool\u003c/span>\n        \u003ch2 style=\"font-family:var(--font-display); margin:0 0 8px;\">Preview With Any Restaurant's Name\u003c/h2>\n        \u003cp style=\"color:var(--text-muted-dark); font-size:0.92rem; margin:0 0 18px;\">\n          Enter a local restaurant's details below and click preview to hand them their own live working demo right now!\n        \u003c/p>\n\n        \u003cform id=\"customizer-form\">\n          \u003cinput type=\"text\" class=\"input-light\" id=\"cust-name\" placeholder=\"Restaurant Name (e.g. Spice Route Kitchen)\" required />\n          \u003cinput type=\"text\" class=\"input-light\" id=\"cust-city\" placeholder=\"Area / City (e.g. Koramangala, Bengaluru)\" />\n          \u003cinput type=\"text\" class=\"input-light\" id=\"cust-wa\" placeholder=\"Owner WhatsApp Number with country code (e.g. 919876543210)\" />\n          \u003cinput type=\"text\" class=\"input-light\" id=\"cust-address\" placeholder=\"Street Address &amp; Landmark\" />\n          \u003cinput type=\"text\" class=\"input-light\" id=\"cust-offer\" placeholder=\"Walk-In Offer (e.g. Free Mocktail on First Dine-In)\" />\n          \u003cinput type=\"url\" class=\"input-light\" id=\"cust-review\" placeholder=\"Google Review Link (optional)\" />\n\n          \u003cdiv style=\"display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;\">\n            \u003cbutton type=\"submit\" class=\"btn btn-accent\" style=\"flex:1;\">\n              Apply &amp; Open Live Preview \u2192\n            \u003c/button>\n            \u003cbutton type=\"button\" class=\"btn btn-outline-dark\" id=\"reset-demo-btn\">\n              Reset Demo\n            \u003c/button>\n          \u003c/div>\n        \u003c/form>\n      \u003c/div>\n    \u003c/div>\n  \u003c/section>\n  \n\u003c/div>\n\u003cscript>/**\n * ============================================================================\n * RESTRO GROWTH LANDING PAGE \u2014 SINGLE-FILE RESTAURANT CONFIGURATION\n * ============================================================================\n * Edit the values below (or use the Live Customizer in pitch.html) to\n * instantly rebrand this landing page for any local restaurant.\n */\nwindow.DEFAULT_RESTRO_CONFIG = {\n  // Brand & Identity\n  restaurantName: \"Saffron & Ember\",\n  shortBadge: \"Wood-Fired Kitchen & Bistro\",\n  tagline: \"Fresh Off the Grill. Ready When You Walk In.\",\n  heroSubtext:\n    \"Skip the 30% delivery app markups. Enjoy sizzling chef platters, cozy evening tables, and instant WhatsApp table holds \u2014 just 2 minutes from City Center.\",\n  city: \"Indiranagar, Bengaluru\",\n  address: \"14, 100 Feet Road, Near Metro Pillar 42, Indiranagar\",\n  landmarkHint: \"2 min walk from Metro Station \u2022 Free Valet & Street Parking\",\n  currency: \"\u20b9\",\n\n  // Contact & Conversion Links\n  whatsappNumber: \"919876543210\", // Country code + number, no + or spaces\n  phoneDisplay: \"+91 98765 43210\",\n  googleMapsUrl: \"https://maps.google.com/?q=Indiranagar+100+Feet+Road\",\n  googleReviewUrl: \"https://search.google.com/local/writereview?placeid=ChIJN1t_tDeuEmsRUsoyG83frY4\",\n  googleRating: \"4.9\",\n  googleReviewCount: \"380+\",\n\n  // Hours (24h format for live Open/Closed badge)\n  openHour: 11,\n  closeHour: 23,\n  hoursDisplay: \"Daily: 11:00 AM \u2013 11:00 PM\",\n\n  // Walk-In Magnet Offer\n  walkInOffer: {\n    badge: \"Walk-In Welcome Gift\",\n    title: \"Show This Screen at Your Table for a FREE Crispy Starter\",\n    subtitle: \"Valid on dine-in orders above \u20b9599 \u2022 No app download needed\",\n    code: \"WALKIN-FREE\"\n  },\n\n  // Visual Assets (local generated photography)\n  images: {\n    hero: \"assets/hero-feast.jpg\",\n    signature: \"assets/dish-signature.jpg\",\n    drinks: \"assets/dish-drinks.jpg\",\n    interior: \"assets/interior-cozy.jpg\"\n  },\n\n  // Menu Items (Editable per restaurant)\n  menuItems: [\n    {\n      id: \"ember-platter\",\n      category: \"Chef's Specials\",\n      name: \"Ember-Charred Signature Grill Platter\",\n      description:\n        \"Smoky herb-marinated skewers, garlic butter flatbread, pickled shallots & house mint chutney served sizzling hot.\",\n      price: 499,\n      tag: \"Walk-In #1 Favorite\",\n      diet: \"Signature\",\n      image: \"assets/dish-signature.jpg\"\n    },\n    {\n      id: \"saffron-feast\",\n      category: \"Combos & Feasts\",\n      name: \"Family Table Feast (Serves 3\u20134)\",\n      description:\n        \"2 sizzling grill mains, buttered artisan naan basket, spiced rice bowl, crispy starters & 2 craft coolers.\",\n      price: 1199,\n      tag: \"Best Value \u2022 Save \u20b9320\",\n      diet: \"Combo\",\n      image: \"assets/hero-feast.jpg\"\n    },\n    {\n      id: \"truffle-bites\",\n      category: \"Starters & Bites\",\n      name: \"Crispy Herb & Truffle Loaded Bites\",\n      description:\n        \"Golden crunch outside, tender spiced center, tossed with roasted garlic oil and tangy house dip.\",\n      price: 279,\n      tag: \"Popular Starter\",\n      diet: \"Veg\",\n      image: \"assets/dish-drinks.jpg\"\n    },\n    {\n      id: \"citrus-coolers\",\n      category: \"Drinks & Desserts\",\n      name: \"Sunset Citrus & Mint Craft Coolers (Pair)\",\n      description:\n        \"Freshly muddled blood orange, garden mint, crushed ice and spiced fizz made fresh at our bar.\",\n      price: 249,\n      tag: \"Refreshing\",\n      diet: \"Veg\",\n      image: \"assets/dish-drinks.jpg\"\n    },\n    {\n      id: \"garlic-skillet\",\n      category: \"Chef's Specials\",\n      name: \"Sizzling Butter-Garlic Herb Skillet\",\n      description:\n        \"Slow-roasted house specialty finished over open flame with toasted sesame and warm sourdough.\",\n      price: 429,\n      tag: \"Chef Recommended\",\n      diet: \"Signature\",\n      image: \"assets/dish-signature.jpg\"\n    },\n    {\n      id: \"date-night-combo\",\n      category: \"Combos & Feasts\",\n      name: \"Cozy Dinner for Two\",\n      description:\n        \"1 Crispy Starter, 2 Signature Mains, 2 Craft Coolers & complimentary warm brownie share plate.\",\n      price: 899,\n      tag: \"Evening Special\",\n      diet: \"Combo\",\n      image: \"assets/hero-feast.jpg\"\n    }\n  ],\n\n  // Featured Google Reviews\n  reviews: [\n    {\n      name: \"Aarav Mehta\",\n      source: \"Google Local Guide \u2022 2 days ago\",\n      stars: 5,\n      text: \"Walked in on a random Tuesday night and was blown away. Food came out piping hot in 12 minutes and the WhatsApp table hold saved us any wait.\"\n    },\n    {\n      name: \"Priya Nair\",\n      source: \"Verified Diner \u2022 Last week\",\n      stars: 5,\n      text: \"So much fresher and cheaper than ordering online! Showed the welcome screen from their site and got a complimentary starter on the house.\"\n    },\n    {\n      name: \"Rohan & Sneha\",\n      source: \"Google Review \u2022 2 weeks ago\",\n      stars: 5,\n      text: \"Booked a birthday table for 8 directly on WhatsApp. They decorated the corner table and had our platters ready on time. Best neighborhood gem.\"\n    }\n  ]\n};\n\n/**\n * Loads active config, merging any live preview overrides saved from pitch.html\n */\nwindow.getRestroConfig = function () {\n  const base = JSON.parse(JSON.stringify(window.DEFAULT_RESTRO_CONFIG));\n  try {\n    const saved = localStorage.getItem(\"restro_custom_override\");\n    if (saved) {\n      const parsed = JSON.parse(saved);\n      Object.assign(base, parsed);\n      if (parsed.walkInOfferTitle) {\n        base.walkInOffer.title = parsed.walkInOfferTitle;\n      }\n    }\n  } catch (e) {\n    // Ignore storage issues\n  }\n  return base;\n};\n\u003c/script>\n\u003cscript>/* ==========================================================================\n   RESTRO GROWTH LANDING PAGE \u2014 INTERACTIVE CONVERSION ENGINE\n   ========================================================================== */\n(function () {\n  const cfg = window.getRestroConfig();\n  const tray = new Map(); // id -> { item, qty }\n  let activeCategory = \"All\";\n\n  function buildWhatsAppUrl(message) {\n    const cleanNum = String(cfg.whatsappNumber || \"\").replace(/\\D/g, \"\");\n    return `https://wa.me/${cleanNum}?text=${encodeURIComponent(message)}`;\n  }\n\n  function formatPrice(amount) {\n    return `${cfg.currency}${amount}`;\n  }\n\n  function applyConfigToDOM() {\n    document.title = `${cfg.restaurantName} \u2014 ${cfg.tagline}`;\n    document.getElementById(\"brand-mark\").textContent = (cfg.restaurantName || \"S\").trim().charAt(0).toUpperCase();\n    document.getElementById(\"brand-name\").textContent = cfg.restaurantName;\n    document.getElementById(\"brand-sub\").textContent = cfg.shortBadge;\n\n    document.getElementById(\"offer-badge\").textContent = cfg.walkInOffer.badge;\n    document.getElementById(\"offer-title\").textContent = cfg.walkInOffer.title;\n    document.getElementById(\"card-offer-badge\").textContent = cfg.walkInOffer.badge;\n    document.getElementById(\"card-offer-title\").textContent = cfg.walkInOffer.title;\n    document.getElementById(\"card-offer-sub\").textContent = cfg.walkInOffer.subtitle;\n    document.getElementById(\"offer-code\").textContent = cfg.walkInOffer.code;\n\n    document.getElementById(\"hero-rating\").textContent = cfg.googleRating;\n    document.getElementById(\"hero-review-count\").textContent = cfg.googleReviewCount;\n    document.getElementById(\"hero-city\").textContent = cfg.city;\n    document.getElementById(\"hero-tagline\").textContent = cfg.tagline;\n    document.getElementById(\"hero-subtext\").textContent = cfg.heroSubtext;\n    document.getElementById(\"hero-landmark\").textContent = cfg.landmarkHint;\n    document.getElementById(\"hero-maps-btn\").href = cfg.googleMapsUrl;\n\n    document.getElementById(\"reviews-rating-num\").textContent = cfg.googleRating;\n    document.getElementById(\"google-review-direct-btn\").href = cfg.googleReviewUrl;\n\n    document.getElementById(\"loc-name\").textContent = cfg.restaurantName;\n    document.getElementById(\"loc-address\").textContent = cfg.address;\n    document.getElementById(\"loc-landmark\").textContent = cfg.landmarkHint;\n    document.getElementById(\"loc-hours\").textContent = cfg.hoursDisplay;\n    document.getElementById(\"loc-phone\").textContent = cfg.phoneDisplay;\n    document.getElementById(\"loc-maps-btn\").href = cfg.googleMapsUrl;\n\n    document.getElementById(\"footer-brand\").textContent = cfg.restaurantName;\n    document.getElementById(\"footer-address\").textContent = `${cfg.address} \u2022 ${cfg.hoursDisplay}`;\n\n    // Live Open / Closed Status\n    const hour = new Date().getHours();\n    const isOpen = hour >= cfg.openHour && hour \u003c cfg.closeHour;\n    const pill = document.getElementById(\"live-status-pill\");\n    const statusText = document.getElementById(\"live-status-text\");\n    if (isOpen) {\n      pill.classList.remove(\"closed\");\n      statusText.textContent = \"Open Now \u2022 Walk-Ins Welcome\";\n    } else {\n      pill.classList.add(\"closed\");\n      statusText.textContent = `Pre-Book \u2022 Opens ${cfg.openHour}:00`;\n    }\n  }\n\n  function renderMenu() {\n    const grid = document.getElementById(\"menu-grid\");\n    const items =\n      activeCategory === \"All\"\n        ? cfg.menuItems\n        : cfg.menuItems.filter((item) => item.category === activeCategory);\n\n    grid.innerHTML = items\n      .map((item) => {\n        const entry = tray.get(item.id);\n        const qty = entry ? entry.qty : 0;\n        return `\n          \u003carticle class=\"dish-card\">\n            \u003cdiv class=\"dish-media\">\n              \u003cimg src=\"${item.image}\" alt=\"${item.name}\" loading=\"lazy\" />\n              \u003cspan class=\"dish-tag\">${item.tag}\u003c/span>\n            \u003c/div>\n            \u003cdiv class=\"dish-body\">\n              \u003cdiv class=\"dish-top\">\n                \u003ch3>${item.name}\u003c/h3>\n                \u003cspan class=\"dish-price\">${formatPrice(item.price)}\u003c/span>\n              \u003c/div>\n              \u003cp class=\"dish-desc\">${item.description}\u003c/p>\n              \u003cdiv class=\"dish-actions\">\n                \u003cbutton\n                  type=\"button\"\n                  class=\"add-tray-btn ${qty > 0 ? \"added\" : \"\"}\"\n                  data-add-id=\"${item.id}\"\n                >\n                  ${qty > 0 ? `Added (${qty}) \u2022 +1 More` : \"+ Add to WhatsApp Inquiry\"}\n                \u003c/button>\n              \u003c/div>\n            \u003c/div>\n          \u003c/article>\n        `;\n      })\n      .join(\"\");\n  }\n\n  function renderReviews() {\n    const stack = document.getElementById(\"review-cards-stack\");\n    stack.innerHTML = cfg.reviews\n      .map(\n        (rev) => `\n      \u003carticle class=\"review-card\">\n        \u003cdiv class=\"review-stars\">${\"\u2605\".repeat(rev.stars)}\u003c/div>\n        \u003cp>\"${rev.text}\"\u003c/p>\n        \u003cdiv class=\"review-author\">${rev.name} \u2022 ${rev.source}\u003c/div>\n      \u003c/article>\n    `\n      )\n      .join(\"\");\n  }\n\n  function updateFloatingBar() {\n    let totalQty = 0;\n    let totalPrice = 0;\n    tray.forEach(({ item, qty }) => {\n      totalQty += qty;\n      totalPrice += item.price * qty;\n    });\n\n    const countEl = document.getElementById(\"tray-count\");\n    const totalEl = document.getElementById(\"tray-total\");\n\n    if (totalQty === 0) {\n      countEl.textContent = \"Quick Inquiry\";\n      totalEl.textContent = \"Hold a table or ask on WhatsApp\";\n    } else {\n      countEl.textContent = `${totalQty} dish${totalQty > 1 ? \"es\" : \"\"}`;\n      totalEl.textContent = `Est. ${formatPrice(totalPrice)} (Direct Price)`;\n    }\n  }\n\n  function renderTrayModal() {\n    const container = document.getElementById(\"tray-items-container\");\n    if (tray.size === 0) {\n      container.innerHTML = `\n        \u003cdiv class=\"tray-row\" style=\"justify-content:center; color:var(--text-muted-dark);\">\n          No dishes added yet \u2014 you can still hold a table or ask a question below!\n        \u003c/div>\n      `;\n      return;\n    }\n\n    let html = \"\";\n    tray.forEach(({ item, qty }) => {\n      html += `\n        \u003cdiv class=\"tray-row\">\n          \u003cdiv>\n            \u003cstrong>${item.name}\u003c/strong>\u003cbr />\n            \u003csmall>${formatPrice(item.price)} each\u003c/small>\n          \u003c/div>\n          \u003cdiv class=\"qty-controls\">\n            \u003cbutton type=\"button\" class=\"qty-btn\" data-qty-delta=\"-1\" data-item-id=\"${item.id}\">-\u003c/button>\n            \u003cstrong>${qty}\u003c/strong>\n            \u003cbutton type=\"button\" class=\"qty-btn\" data-qty-delta=\"1\" data-item-id=\"${item.id}\">+\u003c/button>\n          \u003c/div>\n        \u003c/div>\n      `;\n    });\n    container.innerHTML = html;\n  }\n\n  function bindEvents() {\n    // Menu category filtering\n    document.getElementById(\"menu-tabs\").addEventListener(\"click\", (e) => {\n      const btn = e.target.closest(\".tab-btn\");\n      if (!btn) return;\n      document.querySelectorAll(\".tab-btn\").forEach((b) => b.classList.remove(\"active\"));\n      btn.classList.add(\"active\");\n      activeCategory = btn.dataset.category;\n      renderMenu();\n    });\n\n    // Add to WhatsApp inquiry tray\n    document.getElementById(\"menu-grid\").addEventListener(\"click\", (e) => {\n      const btn = e.target.closest(\"[data-add-id]\");\n      if (!btn) return;\n      const id = btn.dataset.addId;\n      const item = cfg.menuItems.find((m) => m.id === id);\n      if (!item) return;\n\n      const existing = tray.get(id);\n      tray.set(id, { item, qty: existing ? existing.qty + 1 : 1 });\n      renderMenu();\n      updateFloatingBar();\n    });\n\n    // Tray modal controls\n    const modal = document.getElementById(\"tray-modal\");\n    document.getElementById(\"open-tray-btn\").addEventListener(\"click\", () => {\n      renderTrayModal();\n      modal.classList.add(\"open\");\n    });\n    document.getElementById(\"close-tray-btn\").addEventListener(\"click\", () => {\n      modal.classList.remove(\"open\");\n    });\n    modal.addEventListener(\"click\", (e) => {\n      if (e.target === modal) modal.classList.remove(\"open\");\n    });\n\n    document.getElementById(\"tray-items-container\").addEventListener(\"click\", (e) => {\n      const btn = e.target.closest(\"[data-qty-delta]\");\n      if (!btn) return;\n      const id = btn.dataset.itemId;\n      const delta = Number(btn.dataset.qtyDelta);\n      const entry = tray.get(id);\n      if (!entry) return;\n      const next = entry.qty + delta;\n      if (next \u003c= 0) tray.delete(id);\n      else tray.set(id, { item: entry.item, qty: next });\n      renderTrayModal();\n      renderMenu();\n      updateFloatingBar();\n    });\n\n    // Send tray inquiry via WhatsApp\n    document.getElementById(\"tray-send-form\").addEventListener(\"submit\", (e) => {\n      e.preventDefault();\n      const name = document.getElementById(\"tray-customer-name\").value.trim();\n      const visitType = document.getElementById(\"tray-visit-type\").value;\n      const time = document.getElementById(\"tray-arrival-time\").value.trim() || \"Today\";\n\n      let lines = [\n        `Hi ${cfg.restaurantName}!`,\n        `Name: ${name}`,\n        `Type: ${visitType}`,\n        `Arrival / Details: ${time}`,\n        `Offer Code: ${cfg.walkInOffer.code}`\n      ];\n\n      if (tray.size > 0) {\n        lines.push(\"\", \"Selected Dishes:\");\n        let est = 0;\n        tray.forEach(({ item, qty }) => {\n          lines.push(`\u2022 ${qty}x ${item.name} (${formatPrice(item.price * qty)})`);\n          est += item.price * qty;\n        });\n        lines.push(`Estimated Direct Total: ${formatPrice(est)}`);\n      }\n\n      window.open(buildWhatsAppUrl(lines.join(\"\\n\")), \"_blank\");\n    });\n\n    // Quick Hero Walk-In Pass Hold Form\n    document.getElementById(\"quick-hold-form\").addEventListener(\"submit\", (e) => {\n      e.preventDefault();\n      const name = document.getElementById(\"hold-name\").value.trim();\n      const guests = document.getElementById(\"hold-guests\").value;\n      const time = document.getElementById(\"hold-time\").value;\n\n      const msg = [\n        `Hi ${cfg.restaurantName}! I'd like to claim the Walk-In Welcome Offer (${cfg.walkInOffer.code}).`,\n        `Name: ${name}`,\n        `Party: ${guests}`,\n        `When: ${time}`,\n        `Please confirm if a table/order is ready!`\n      ].join(\"\\n\");\n\n      window.open(buildWhatsAppUrl(msg), \"_blank\");\n    });\n\n    // Copy offer code\n    document.getElementById(\"copy-code-btn\").addEventListener(\"click\", (e) => {\n      const btn = e.currentTarget;\n      navigator.clipboard?.writeText(cfg.walkInOffer.code);\n      btn.textContent = \"Copied!\";\n      setTimeout(() => (btn.textContent = \"Copy\"), 1600);\n    });\n\n    // Direct Hero & Location WhatsApp buttons\n    const generalWaMsg = `Hi ${cfg.restaurantName}! I found your page and want to ask about walk-in tables / today's specials.`;\n    document.getElementById(\"hero-wa-btn\").addEventListener(\"click\", () => {\n      window.open(buildWhatsAppUrl(generalWaMsg), \"_blank\");\n    });\n    document.getElementById(\"loc-wa-btn\").addEventListener(\"click\", () => {\n      window.open(buildWhatsAppUrl(generalWaMsg), \"_blank\");\n    });\n\n    // Group & Party chips\n    document.querySelectorAll(\".event-chip\").forEach((chip) => {\n      chip.addEventListener(\"click\", () => {\n        const occasion = chip.dataset.occasion;\n        const msg = `Hi ${cfg.restaurantName}! I'm inquiring about a ${occasion}. Could you share available slots and group combo options?`;\n        window.open(buildWhatsAppUrl(msg), \"_blank\");\n      });\n    });\n\n    // Smart Reputation Shield (Google Review Booster)\n    const starBtns = document.querySelectorAll(\".star-btn\");\n    const happyBox = document.getElementById(\"outcome-happy\");\n    const recoverBox = document.getElementById(\"outcome-recover\");\n\n    starBtns.forEach((btn) => {\n      btn.addEventListener(\"click\", () => {\n        const stars = Number(btn.dataset.stars);\n        starBtns.forEach((b) => b.classList.toggle(\"lit\", Number(b.dataset.stars) \u003c= stars));\n\n        if (stars >= 4) {\n          happyBox.classList.add(\"visible\");\n          recoverBox.classList.remove(\"visible\");\n        } else {\n          recoverBox.classList.add(\"visible\");\n          happyBox.classList.remove(\"visible\");\n        }\n      });\n    });\n\n    document.getElementById(\"send-private-feedback-btn\").addEventListener(\"click\", () => {\n      const note = document.getElementById(\"private-feedback-text\").value.trim() || \"I had an issue during my recent visit and would love a quick call.\";\n      const msg = `Private Guest Feedback for ${cfg.restaurantName} Owner:\\n\"${note}\"`;\n      window.open(buildWhatsAppUrl(msg), \"_blank\");\n    });\n  }\n\n  applyConfigToDOM();\n  renderMenu();\n  renderReviews();\n  updateFloatingBar();\n  bindEvents();\n})();\n\u003c/script>\n\u003cscript>\n    (function () {\n      const billInput = document.getElementById(\"roi-bill\");\n      const tablesInput = document.getElementById(\"roi-tables\");\n      const partyInput = document.getElementById(\"roi-party\");\n\n      function updateROI() {\n        const bill = Number(billInput.value);\n        const tables = Number(tablesInput.value);\n        const parties = Number(partyInput.value);\n\n        document.getElementById(\"roi-bill-val\").textContent = `\u20b9${bill.toLocaleString(\"en-IN\")}`;\n        document.getElementById(\"roi-tables-val\").textContent = `${tables} tables / wk`;\n        document.getElementById(\"roi-party-val\").textContent = `${parties} orders / mo`;\n\n        const monthly = Math.round(bill * tables * 4.3 + parties * (bill * 3));\n        const yearly = monthly * 12;\n        document.getElementById(\"roi-monthly\").textContent = `\u20b9${monthly.toLocaleString(\"en-IN\")}`;\n        document.getElementById(\"roi-yearly\").textContent = `\u20b9${yearly.toLocaleString(\"en-IN\")}`;\n      }\n\n      [billInput, tablesInput, partyInput].forEach((el) => el.addEventListener(\"input\", updateROI));\n      updateROI();\n\n      // Pre-fill customizer if saved\n      const current = window.getRestroConfig();\n      document.getElementById(\"cust-name\").value = current.restaurantName;\n      document.getElementById(\"cust-city\").value = current.city;\n      document.getElementById(\"cust-wa\").value = current.whatsappNumber;\n      document.getElementById(\"cust-address\").value = current.address;\n      document.getElementById(\"cust-offer\").value = current.walkInOffer.title;\n      document.getElementById(\"cust-review\").value = current.googleReviewUrl;\n\n      document.getElementById(\"customizer-form\").addEventListener(\"submit\", (e) => {\n        e.preventDefault();\n        const override = {\n          restaurantName: document.getElementById(\"cust-name\").value.trim() || current.restaurantName,\n          city: document.getElementById(\"cust-city\").value.trim() || current.city,\n          whatsappNumber: document.getElementById(\"cust-wa\").value.trim() || current.whatsappNumber,\n          phoneDisplay: document.getElementById(\"cust-wa\").value.trim() || current.phoneDisplay,\n          address: document.getElementById(\"cust-address\").value.trim() || current.address,\n          walkInOfferTitle: document.getElementById(\"cust-offer\").value.trim() || current.walkInOffer.title,\n          googleReviewUrl: document.getElementById(\"cust-review\").value.trim() || current.googleReviewUrl\n        };\n        try { localStorage.setItem(\"restro_custom_override\", JSON.stringify(override)); } catch (err) {}\n        window.__done();\n      });\n\n      document.getElementById(\"reset-demo-btn\").addEventListener(\"click\", () => {\n        try { localStorage.removeItem(\"restro_custom_override\"); } catch (err) {}\n        window.__done();\n      });\n    })();\n  \u003c/script>\n\u003cscript>\n(function(){\n  var d=document.getElementById('view-demo'),p=document.getElementById('view-pitch');\n  var demoTitle=document.title,H='';\n  function show(h,scroll){\n    var isPitch=h==='#pitch';\n    d.hidden=isPitch;p.hidden=!isPitch;H=h;\n    document.title=isPitch?'Restaurant Growth & ROI Pitch':demoTitle;\n    if(scroll)window.scrollTo(0,0);\n  }\n  show(window.__START==='pitch'?'#pitch':'',false);\n  document.addEventListener('click',function(e){\n    var a=e.target.closest&&e.target.closest('a[href^=\"#\"]');\n    if(!a)return;\n    e.preventDefault();\n    var h=a.getAttribute('href');\n    if(h==='#pitch'){show('#pitch',true);return;}\n    if(h==='#'||h==='#top'){show('',true);return;}\n    if(H==='#pitch')show('',false);\n    var el=document.getElementById(h.slice(1));\n    if(el)el.scrollIntoView({behavior:'smooth'});\n  });\n  window.__done=function(){\n    try{parent.postMessage({type:'restro-saved'},'*');}catch(err){}\n    if(parent===window)location.reload();\n  };\n})();\n\u003c/script>\n\u003c/body>\u003c/html>";
+
+(function(){
+  var ASSETS_URL;
+  try { ASSETS_URL = new URL('assets/', location.href).href; } catch(e) { ASSETS_URL = 'assets/'; }
+  var BASE = DEMO_DOC.split('assets/').join(ASSETS_URL);
+  function demoHtml(start){
+    return start === 'pitch' ? BASE.replace('<head>', '<head><script>window.__START="pitch"<\/script>') : BASE;
+  }
+  var frame = document.getElementById('demo-frame');
+  var overlay = document.getElementById('demo-overlay');
+  var oFrame = document.getElementById('overlay-frame');
+  var oTitle = document.getElementById('overlay-title');
+  frame.srcdoc = demoHtml('demo');
+
+  function openOverlay(kind){
+    oTitle.textContent = kind === 'pitch' ? 'ROI & Customize With Your Name' : 'Live Demo: Saffron & Ember';
+    oFrame.srcdoc = demoHtml(kind);
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeOverlay(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    oFrame.srcdoc = '';
+    frame.srcdoc = demoHtml('demo');
+  }
+  document.querySelectorAll('[data-demo-link]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); openOverlay(a.dataset.demoLink); });
+  });
+  document.getElementById('overlay-close').addEventListener('click', closeOverlay);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay.classList.contains('open')) closeOverlay(); });
+  window.addEventListener('message', function(e){
+    if (!e.data || e.data.type !== 'restro-saved') return;
+    if (e.source === oFrame.contentWindow) oFrame.srcdoc = demoHtml('demo');
+    frame.srcdoc = demoHtml('demo');
+  });
+})();
+
+</script>
+<script>
+    (function () {
+      const cfg = window.AGENCY_CONFIG;
+
+      function waUrl(msg) {
+        const num = String(cfg.whatsappNumber || "").replace(/\D/g, "");
+        return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+      }
+
+      // Bind branding
+      document.title = `${cfg.brandName} — Turn Walk-In Restaurants Into Fully Booked Local Favorites`;
+      document.getElementById("brand-dot").textContent = (cfg.brandName || "T").trim().charAt(0).toUpperCase();
+      document.getElementById("brand-name").textContent = cfg.brandName;
+      document.getElementById("brand-sub").textContent = cfg.badgeText;
+      document.getElementById("hero-eyebrow").textContent = `${cfg.badgeText} • ${cfg.city}`;
+      document.getElementById("footer-name").textContent = `${cfg.brandName} by ${cfg.ownerName}`;
+      document.getElementById("footer-contact").textContent = `${cfg.email} • ${cfg.phoneDisplay}`;
+
+      // Render pricing cards
+      const pricingGrid = document.getElementById("pricing-grid");
+      pricingGrid.innerHTML = cfg.packages
+        .map(
+          (pkg) => `
+          <article class="price-card ${pkg.popular ? "popular" : ""}">
+            ${pkg.popular ? '<span class="popular-pill">Most Popular</span>' : ""}
+            <h3 style="margin:0; font-size:1.22rem;">${pkg.name}</h3>
+            <div class="price-amount">
+              ${cfg.currency}${pkg.price} <small>${pkg.period}</small>
+            </div>
+            <p class="price-desc">${pkg.description}</p>
+            <ul class="price-features">
+              ${pkg.features.map((f) => `<li>${f}</li>`).join("")}
+            </ul>
+            <button
+              type="button"
+              class="btn ${pkg.popular ? "btn-wa" : "btn-dark"}"
+              data-pkg="${pkg.name}"
+              style="width:100%;"
+            >
+              Start With ${pkg.name} →
+            </button>
+          </article>
+        `
+        )
+        .join("");
+
+      pricingGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-pkg]");
+        if (!btn) return;
+        const pkgName = btn.dataset.pkg;
+        const msg = `Hi ${cfg.ownerName}! I saw your ${cfg.brandName} page and I'm interested in the "${pkgName}" package for my restaurant.`;
+        window.open(waUrl(msg), "_blank");
+      });
+
+      // Header & Footer WhatsApp buttons
+      const introMsg = `Hi ${cfg.ownerName}! I checked your restaurant landing page example and want to talk about building one for my restaurant.`;
+      document.getElementById("header-wa-btn").addEventListener("click", () => window.open(waUrl(introMsg), "_blank"));
+      document.getElementById("footer-wa-btn").addEventListener("click", () => window.open(waUrl(introMsg), "_blank"));
+
+      // Hero audit form
+      document.getElementById("audit-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const restro = document.getElementById("lead-restro").value.trim();
+        const city = document.getElementById("lead-city").value.trim();
+        const goal = document.getElementById("lead-goal").value;
+        const msg = [
+          `Hi ${cfg.ownerName}! Please send me a free live landing page preview for my restaurant:`,
+          `Restaurant: ${restro}`,
+          `Location: ${city}`,
+          `Main Goal: ${goal}`
+        ].join("\n");
+        window.open(waUrl(msg), "_blank");
+      });
+
+      // Desktop / Mobile iframe switcher
+      const frame = document.getElementById("demo-frame");
+      document.querySelectorAll(".device-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".device-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          frame.classList.toggle("mobile", btn.dataset.mode === "mobile");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
